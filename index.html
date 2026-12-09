@@ -55,7 +55,7 @@ if(!o18.checked||!wa.checked)return er('Please tick both boxes to register.');
 go.disabled=true;go.textContent='Sending…';
 try{const cid=await PP.club_();await PP.api('/rest/v1/registrations',{method:'POST',prefer:'return=minimal',body:{club_id:cid,p1_name:v('a1'),p1_mobile:v('m1'),p2_name:v('a2'),p2_mobile:v('m2'),email:v('em'),over18:true,whatsapp_ok:true}});
 f.innerHTML='<div class="ok"><b>You\'re in the queue.</b><br>We\'ll message you on WhatsApp once your pair is placed on the Padel Pyramid.</div>'}
-catch(x){go.disabled=false;go.textContent='Register';er('Sorry, that did not send. Please try again in a moment.')}};
+catch(x){go.disabled=false;go.textContent='Register';er('Sorry, that did not send. Please try again in a moment.<br><span class="sm">'+String(x.message).replace(/[<>]/g,'')+'</span>')}};
 </script>
 <p class="ft">The demo uses made-up pairs, and anything you do in it stays on your phone. Padel Pyramid is run by Just Play Padel, Wennington. We only use your details to run the Pyramid and to message you about it on WhatsApp.</p>
 </main><script>if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>{if(/padel-pyramid-demo\/$/.test(x.scope))x.unregister()}))</script></body></html>
