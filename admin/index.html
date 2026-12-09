@@ -1,0 +1,28 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Padel Pyramid · Admin</title><link rel="stylesheet" href="../pp.css"><style>@font-face{font-family:"Space Grotesk";font-weight:400;src:url(../fonts/SpaceGrotesk-Regular.ttf)}@font-face{font-family:"Space Grotesk";font-weight:600;src:url(../fonts/SpaceGrotesk-SemiBold.ttf)}@font-face{font-family:"Space Grotesk";font-weight:700;src:url(../fonts/SpaceGrotesk-Bold.ttf)}</style></head><body><main><h1>Admin</h1><div id="a"></div></main>
+<script src="../config.js"></script><script src="../pyr.js"></script><script>
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let regs=[],pairs=[],sel=null,tab='new';
+const A=document.getElementById('a');
+function login(m){A.innerHTML=(m?'<div class="err">'+E(m)+'</div>':'')+'<label>Email</label><input type="email" id="e" autocomplete="username"><label>Password</label><input type="password" id="pw" autocomplete="current-password"><br><button class="bt o" id="li">Log in</button>';
+li.onclick=async()=>{try{const r=await PP.api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:e.value.trim(),password:pw.value}});PP.token=r.access_token;sessionStorage.pp=r.access_token;boot()}catch(x){login('Log in failed. Check your email and password.')}}}
+async function boot(){try{const ad=await PP.api('/rest/v1/admins?select=club_id');if(!ad.length)return login('This login is not set up as an admin.');PP.cid=ad[0].club_id;await load();view()}catch(x){delete sessionStorage.pp;PP.token=null;login('Please log in again.')}}
+async function load(){regs=await PP.api('/rest/v1/registrations?club_id=eq.'+PP.cid+'&order=created_at.desc');pairs=await PP.api('/rest/v1/pairs?club_id=eq.'+PP.cid+'&active=eq.true&order=tier,slot')}
+const fn=s=>s.trim().split(/\s+/)[0];
+function nextSlot(){for(let t=1;t<=8;t++){const u=pairs.filter(p=>p.tier==t).map(p=>p.slot);for(let s=1;s<=t;s++)if(!u.includes(s))return{tier:t,slot:s}}return null}
+function view(){const n=regs.filter(r=>r.status=='new').length;
+let h='<p><button class="bt s '+(tab=='new'?'y':'')+'" data-t="new">Sign-ups ('+n+')</button><button class="bt s '+(tab=='pyr'?'y':'')+'" data-t="pyr">Pyramid ('+pairs.length+')</button><button class="bt s" id="lo">Log out</button></p>';
+if(tab=='new'){const l=regs.filter(r=>r.status!='declined'&&!r.placed);h+=l.length?l.map(r=>'<div class="row"><b>'+E(r.p1_name)+' &amp; '+E(r.p2_name)+'</b><br><span class="mu sm">'+E(r.p1_mobile)+' · '+E(r.p2_mobile)+'<br>'+E(r.email)+' · '+new Date(r.created_at).toLocaleDateString('en-GB')+' · '+r.status+'</span><br><br>'+(r.status=='new'?'<button class="bt s y" data-ap="'+r.id+'">Approve &amp; place</button><button class="bt s" data-dc="'+r.id+'">Decline</button>':'<span class="sm">Placed</span>')+'</div>').join(''):'<p class="mu">No sign-ups yet.</p>'}
+else{h+='<p class="mu sm">Tap one pair, then another, to swap their places. Tap a selected pair again to cancel.</p><div id="py">'+pyr(pairs,sel,E)+'</div>'+(sel?'<button class="bt s" id="rm">Remove selected</button>':'')}
+A.innerHTML=h;
+A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;view()});lo.onclick=()=>{delete sessionStorage.pp;PP.token=null;login()};
+A.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>approve(b.dataset.ap));A.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>setSt(b.dataset.dc,'declined'));
+A.querySelectorAll('.pr').forEach(b=>b.onclick=()=>pick(b.dataset.id));if(window.rm)rm.onclick=remove}
+async function setSt(id,s){await PP.api('/rest/v1/registrations?id=eq.'+id,{method:'PATCH',body:{status:s},prefer:'return=minimal'});await load();view()}
+async function approve(id){const r=regs.find(x=>x.id==id),sl=nextSlot();if(!sl)return alert('The pyramid is full (8 tiers).');
+await PP.api('/rest/v1/pairs',{method:'POST',prefer:'return=minimal',body:{club_id:PP.cid,name:fn(r.p1_name)+' & '+fn(r.p2_name),tier:sl.tier,slot:sl.slot}});await setSt(id,'approved')}
+async function pick(id){if(!sel){sel=id;return view()}if(sel==id){sel=null;return view()}
+const a=pairs.find(p=>p.id==sel),b=pairs.find(p=>p.id==id);
+try{await PP.api('/rest/v1/pairs?id=eq.'+a.id,{method:'PATCH',body:{tier:0,slot:0},prefer:'return=minimal'});await PP.api('/rest/v1/pairs?id=eq.'+b.id,{method:'PATCH',body:{tier:a.tier,slot:a.slot},prefer:'return=minimal'});await PP.api('/rest/v1/pairs?id=eq.'+a.id,{method:'PATCH',body:{tier:b.tier,slot:b.slot},prefer:'return=minimal'})}catch(x){alert('Swap failed: '+x.message)}sel=null;await load();view()}
+async function remove(){if(!confirm('Remove this pair from the pyramid?'))return;await PP.api('/rest/v1/pairs?id=eq.'+sel,{method:'PATCH',body:{active:false,tier:99,slot:99},prefer:'return=minimal'});sel=null;await load();pairs=pairs.filter(p=>p.active);view()}
+if(sessionStorage.pp){PP.token=sessionStorage.pp;boot()}else login();
+</script></body></html>

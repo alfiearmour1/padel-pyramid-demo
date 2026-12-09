@@ -1,0 +1,5 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Padel Pyramid · Live</title><link rel="stylesheet" href="../pp.css"><style>@font-face{font-family:"Space Grotesk";font-weight:400;src:url(../fonts/SpaceGrotesk-Regular.ttf)}@font-face{font-family:"Space Grotesk";font-weight:600;src:url(../fonts/SpaceGrotesk-SemiBold.ttf)}@font-face{font-family:"Space Grotesk";font-weight:700;src:url(../fonts/SpaceGrotesk-Bold.ttf)}</style></head><body><main>
+<h1>Padel Pyramid</h1><p class="mu">Just Play Padel · live standings</p><div id="p">Loading…</div>
+<a class="bt" href="../">Back</a></main>
+<script src="../config.js"></script><script src="../pyr.js"></script>
+<script>(async()=>{try{const c=await PP.club_();const ps=await PP.api('/rest/v1/pairs?club_id=eq.'+c+'&active=eq.true&order=tier,slot');p.innerHTML=pyr(ps)||'<p class="mu">No pairs on the pyramid yet. Registrations are open.</p>'}catch(e){p.innerHTML='<div class="err">Could not load the pyramid.</div>'}})()</script></body></html>
