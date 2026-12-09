@@ -2,15 +2,16 @@
 <title>Padel Pyramid · Just Play Padel</title>
 <meta name="description" content="A free, always-open ladder for padel pairs at Just Play Padel. Challenge the pair above you.">
 <meta name="theme-color" content="#F9FAF4"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="pp.css">
 <style>
 @font-face{font-family:"Space Grotesk";font-weight:400;src:url(fonts/SpaceGrotesk-Regular.ttf)}
 @font-face{font-family:"Space Grotesk";font-weight:600;src:url(fonts/SpaceGrotesk-SemiBold.ttf)}
 @font-face{font-family:"Space Grotesk";font-weight:700;src:url(fonts/SpaceGrotesk-Bold.ttf)}
 :root{--ground:#F9FAF4;--ink:#0E1B36;--muted:#5A6378;--line:#D9DCCF;--blue:#1B57B6;--yellow:#E8F53F;--orange:#FF8426}
 *{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/24px "Space Grotesk",system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:32px 20px 48px}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 48px)}
 .lg{display:flex;align-items:center;gap:14px}.lg b{display:block;font:700 28px/1 "Space Grotesk";letter-spacing:-.02em}.lg span{color:var(--blue);font-size:14px;font-weight:600}
-h1{font:700 40px/44px "Space Grotesk";letter-spacing:-.02em;margin:40px 0 12px}
+h1{font:700 40px/44px "Space Grotesk";letter-spacing:-.02em;margin:36px 0 14px}
 p{margin:0 0 16px}.mu{color:var(--muted)}
 .bt{display:block;text-align:center;text-decoration:none;font:600 17px/1 "Space Grotesk";padding:17px 20px;border:1px solid var(--ink);color:var(--ink);background:#fff;margin:0 0 10px}
 .bt.o{background:var(--orange)}
@@ -19,7 +20,7 @@ ol{list-style:none;margin:0;padding:0}li{display:flex;gap:14px;padding:14px 0;bo
 li div b{font-weight:600}
 .ft{margin-top:36px;font-size:13px;color:var(--muted)}
 a.l{color:var(--blue)}
-</style><link rel="stylesheet" href="pp.css"></head><body><main>
+</style></head><body><main>
 <div class="lg"><svg viewBox="0 0 140 132" width="84" height="79" aria-hidden="true"><rect x="53.5" y="5.5" width="33" height="33" rx="6.5" fill="#E8F53F" stroke="#1B57B6" stroke-width="5"/><rect x="29.0" y="47.0" width="38" height="38" rx="9" fill="#1B57B6"/><rect x="73.0" y="47.0" width="38" height="38" rx="9" fill="#1B57B6"/><rect x="7.0" y="91.0" width="38" height="38" rx="9" fill="#1B57B6"/><rect x="51.0" y="91.0" width="38" height="38" rx="9" fill="#1B57B6"/><rect x="95.0" y="91.0" width="38" height="38" rx="9" fill="#1B57B6"/></svg><div><b>Padel Pyramid</b><span>by Just Play Padel</span></div></div>
 <h1>Challenge the pair above you.</h1>
 <p>A free, always-open padel ladder for pairs at Just Play Padel. Play whenever suits you, climb when you win.</p>
@@ -58,5 +59,5 @@ try{const cid=await PP.club_();await PP.api('/rest/v1/registrations',{method:'PO
 f.innerHTML='<div class="ok"><b>You\'re in the queue.</b><br>We\'ll message you on WhatsApp once your pair is placed on the Padel Pyramid.</div>'}
 catch(x){go.disabled=false;go.textContent='Register';er('Sorry, that did not send. Please try again in a moment.<br><span class="sm">'+String(x.message).replace(/[<>]/g,'')+'</span>')}};
 </script>
-<p class="ft">The demo uses made-up pairs, and anything you do in it stays on your phone. Padel Pyramid is run by Just Play Padel, Wennington. We only use your details to run the Pyramid and to message you about it on WhatsApp.</p>
+<p class="ft">The demo uses made-up pairs, and anything you do in it stays on your phone. Padel Pyramid is run by Just Play Padel, Wennington.</p>
 </main><script>if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>{if(/padel-pyramid-demo\/$/.test(x.scope))x.unregister()}))</script></body></html>
