@@ -1,0 +1,49 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Padel Pyramid · My pair</title><link rel="stylesheet" href="../pp.css"><style>@font-face{font-family:"Space Grotesk";font-weight:400;src:url(../fonts/SpaceGrotesk-Regular.ttf)}@font-face{font-family:"Space Grotesk";font-weight:600;src:url(../fonts/SpaceGrotesk-SemiBold.ttf)}@font-face{font-family:"Space Grotesk";font-weight:700;src:url(../fonts/SpaceGrotesk-Bold.ttf)}main{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}.big{font:700 44px/1 "Space Grotesk";letter-spacing:-.02em}.card{border:1px solid var(--ink);background:#fff;padding:16px;margin:0 0 14px}.card.y{background:var(--yellow)}.tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--ink);padding:2px 8px;margin-bottom:8px}select{width:100%;font:400 16px "Space Grotesk";padding:13px;border:1px solid var(--ink);background:#fff;border-radius:0}</style></head><body><main><div id="a">Loading…</div></main>
+<script src="../config.js"></script><script>
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const A=document.getElementById('a');let S={};
+const rpc=(f,b)=>PP.api('/rest/v1/rpc/'+f,{method:'POST',body:b||{},prefer:'return=representation'});
+const nm=m=>{let d=String(m).replace(/\D/g,'');return d.startsWith('44')?d:d.startsWith('0')?'44'+d.slice(1):d};
+function msg(t,c){return t?'<div class="'+(c||'err')+'">'+E(t)+'</div>':''}
+// ---- login by text code ----
+function login(note,step,ph){A.innerHTML='<h1>Padel Pyramid</h1><p class="mu">Log in with your mobile number. We\'ll text you a 6-digit code.</p>'+msg(note)+(step==2?
+'<label>Code sent to '+E(ph)+'</label><input type="tel" id="cd" inputmode="numeric" autocomplete="one-time-code"><br><button class="bt o" id="vf">Log in</button><button class="bt" id="bk">Use a different number</button>':
+'<label>Mobile number</label><input type="tel" id="mob" autocomplete="tel" placeholder="07..."><br><button class="bt o" id="go">Text me a code</button>');
+if(step==2){vf.onclick=async()=>{try{const r=await PP.api('/auth/v1/verify',{method:'POST',body:{type:'sms',phone:'+'+ph,token:cd.value.trim()}});PP.token=r.access_token;localStorage.ppme=JSON.stringify({a:r.access_token,r:r.refresh_token,t:Date.now()+(r.expires_in-60)*1000});boot()}catch(x){login('That code did not work. Check it and try again.',2,ph)}};bk.onclick=()=>login()}
+else go.onclick=async()=>{const p=nm(mob.value);if(p.length<11)return login('Please enter your full mobile number.');try{await PP.api('/auth/v1/otp',{method:'POST',body:{phone:'+'+p}});login('',2,p)}catch(x){login('Could not send a code. Please try again in a minute.')}}}
+async function refresh(){const s=JSON.parse(localStorage.ppme||'null');if(!s)return false;if(s.t>Date.now()){PP.token=s.a;return true}
+try{const r=await PP.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.r}});PP.token=r.access_token;localStorage.ppme=JSON.stringify({a:r.access_token,r:r.refresh_token,t:Date.now()+(r.expires_in-60)*1000});return true}catch(e){localStorage.removeItem('ppme');return false}}
+// ---- data ----
+async function boot(){if(!PP.token&&!(await refresh()))return login();
+try{await rpc('pp_sweep');const me=await PP.api('/rest/v1/players?select=*');
+if(!me.length){A.innerHTML='<h1>Not on the pyramid yet</h1><p class="mu">We couldn\'t find this number on an approved pair. If you\'ve registered, we\'ll message you once you\'re placed.</p><a class="bt" href="../">Back</a>';return}
+await load();view()}catch(x){localStorage.removeItem('ppme');PP.token=null;login('Please log in again.')}}
+async function load(){const me=(await PP.api('/rest/v1/players?select=*'))[0];S.me=me;S.pairs=await PP.api('/rest/v1/pairs?club_id=eq.'+me.club_id+'&active=eq.true&order=tier,slot');S.ch=await PP.api('/rest/v1/challenges?club_id=eq.'+me.club_id+'&order=updated_at.desc&limit=60');
+S.pair=S.pairs.find(p=>p.id==me.pair_id);S.byId=Object.fromEntries(S.pairs.map(p=>[p.id,p]));S.mate=(await PP.api('/rest/v1/players?select=name&pair_id=eq.'+me.pair_id));}
+const nameOf=id=>(S.byId[id]||{name:'Pair'}).name;
+const mineCh=()=>S.ch.filter(c=>c.challenger==S.pair.id||c.defender==S.pair.id);
+const live=()=>mineCh().find(c=>['pending','accepted','score_entered'].includes(c.status));
+const hrs=t=>{const h=Math.max(0,Math.round((new Date(t)-Date.now())/36e5));return h>=48?Math.round(h/24)+' days':h+' hours'};
+const wa=(num,t)=>'https://wa.me/'+num+'?text='+encodeURIComponent(t);
+function view(m){const p=S.pair,c=live();let h=msg(m)+'<div class="card y"><div class="tag">Tier '+p.tier+'</div><div class="big">'+E(p.name)+'</div><p class="mu" style="margin:6px 0 0">'+S.pairs.filter(x=>x.tier==p.tier-1).length+' pairs above you</p></div>';
+if(c){const opp=c.challenger==p.id?c.defender:c.challenger,mine=c.challenger==p.id;
+h+='<h2>Your challenge</h2><div class="card"><div class="tag">'+({pending:'Waiting for reply',accepted:'Accepted · to be played',score_entered:'Score entered'})[c.status]+'</div><p><b>'+(mine?'You challenged ':'')+E(nameOf(opp))+(mine?'':' challenged you')+'</b></p>';
+if(c.status=='pending'){h+=mine?'<p class="mu">They have '+hrs(c.respond_by)+' to reply.</p>':'<p class="mu">Reply within '+hrs(c.respond_by)+'.</p><button class="bt y" data-ac="1">Accept</button><button class="bt" data-ac="0">Decline</button><p class="sm mu">Three declined or ignored challenges count as a default win for the challenger.</p>'}
+if(c.status=='accepted'){h+='<p class="mu">Play by '+new Date(c.play_by).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'. Book your court on Playtomic as normal.</p><button class="bt o" id="wa">Message on WhatsApp</button><button class="bt" id="es">Enter the score</button>'}
+if(c.status=='score_entered'){h+='<p><b>'+E(c.score)+'</b> · '+E(nameOf(c.winner))+' won</p>'+(c.entered_by==p.id?'<p class="mu">Waiting for the other pair to confirm. It confirms by itself in '+hrs(c.confirm_by)+'.</p>':'<button class="bt y" data-cf="1">Confirm score</button><button class="bt" data-cf="0">That\'s not right</button>')}
+h+='</div>'}
+else{const up=S.pairs.filter(x=>x.tier==p.tier-1);h+='<h2>Challenge a pair</h2>'+(p.tier==1?'<p class="mu">You\'re at the top. Defend your place when you\'re challenged.</p>':up.length?'<p class="mu">Pick a pair in the tier above. Win and you swap places. Lose and nothing changes.</p>'+up.map(x=>'<div class="card"><b>'+E(x.name)+'</b><br><br><button class="bt s y" data-ch="'+x.id+'">Challenge</button></div>').join(''):'<p class="mu">No pairs above you yet.</p>')}
+const done=mineCh().filter(x=>['confirmed'].includes(x.status)).slice(0,5);
+if(done.length)h+='<h2>Recent results</h2>'+done.map(x=>'<div class="row"><b>'+E(nameOf(x.winner))+'</b> beat '+E(nameOf(x.winner==x.challenger?x.defender:x.challenger))+'<br><span class="mu sm">'+E(x.score)+'</span></div>').join('');
+h+='<p><a class="bt" href="../play/">See the whole pyramid</a><button class="bt" id="lo">Log out</button></p>';A.innerHTML=h;wire()}
+function wire(){document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>act(()=>rpc('pp_challenge',{defender_pair:b.dataset.ch}),b));
+document.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>act(()=>rpc('pp_respond',{cid:live().id,accept:b.dataset.ac=='1'}),b));
+document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>act(()=>rpc('pp_confirm',{cid:live().id,ok:b.dataset.cf=='1'}),b));
+if(window.wa)wa.onclick=async()=>{try{const r=await rpc('pp_contact',{cid:live().id});if(!r||!r.length)return view('No contact available yet.');if(r.length==1)return location.href=wa(r[0].mobile,'Hi '+r[0].name.split(' ')[0]+', it\'s '+S.me.name.split(' ')[0]+' from the Padel Pyramid. When suits you to play?');
+A.innerHTML='<h2>Who do you want to message?</h2>'+r.map(x=>'<a class="bt y" href="'+wa(x.mobile,'Hi '+x.name.split(' ')[0]+', it\'s '+S.me.name.split(' ')[0]+' from the Padel Pyramid. When suits you to play?')+'">'+E(x.name)+'</a>').join('')+'<button class="bt" id="bk">Back</button>';bk.onclick=()=>view()}catch(x){view(x.message)}};
+if(window.es)es.onclick=score;lo.onclick=()=>{localStorage.removeItem('ppme');PP.token=null;login()}}
+async function act(f,b){b.disabled=true;try{await f();await load();view()}catch(x){await load();view(x.message)}}
+function score(){const c=live(),p=S.pair,o=c.challenger==p.id?c.defender:c.challenger;A.innerHTML='<h2>Enter the score</h2><p class="mu">Enter each set with your score first, like 6-4 3-6 7-5.</p><label>Who won?</label><select id="wn"><option value="'+p.id+'">'+E(p.name)+' (us)</option><option value="'+o+'">'+E(nameOf(o))+'</option></select><label>Score, winners first</label><input type="text" id="sc" placeholder="6-4 6-3"><div id="em"></div><br><button class="bt o" id="sb">Submit score</button><button class="bt" id="bk">Back</button>';bk.onclick=()=>view();
+sb.onclick=async()=>{const t=sc.value.trim();if(!/^(\d{1,2}-\d{1,2})(\s+\d{1,2}-\d{1,2}){0,4}$/.test(t))return em.innerHTML='<div class="err">Use the format 6-4 3-6 7-5.</div>';try{await rpc('pp_submit_score',{cid:c.id,score_text:t,winner_pair:wn.value});await load();view()}catch(x){em.innerHTML='<div class="err">'+E(x.message)+'</div>'}}}
+boot();
+</script></body></html>

@@ -18,8 +18,11 @@ A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=nul
 A.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>approve(b.dataset.ap));A.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>setSt(b.dataset.dc,'declined'));
 A.querySelectorAll('.pr').forEach(b=>b.onclick=()=>pick(b.dataset.id));if(window.rm)rm.onclick=remove}
 async function setSt(id,s){await PP.api('/rest/v1/registrations?id=eq.'+id,{method:'PATCH',body:{status:s},prefer:'return=minimal'});await load();view()}
+const nm=m=>{let d=String(m).replace(/\D/g,'');return d.startsWith('44')?d:d.startsWith('0')?'44'+d.slice(1):d};
 async function approve(id){const r=regs.find(x=>x.id==id),sl=nextSlot();if(!sl)return alert('The pyramid is full (8 tiers).');
-await PP.api('/rest/v1/pairs',{method:'POST',prefer:'return=minimal',body:{club_id:PP.cid,name:fn(r.p1_name)+' & '+fn(r.p2_name),tier:sl.tier,slot:sl.slot}});await setSt(id,'approved')}
+try{const pr=await PP.api('/rest/v1/pairs',{method:'POST',body:{club_id:PP.cid,name:fn(r.p1_name)+' & '+fn(r.p2_name),tier:sl.tier,slot:sl.slot}});
+await PP.api('/rest/v1/players',{method:'POST',prefer:'return=minimal',body:[{club_id:PP.cid,pair_id:pr[0].id,name:r.p1_name,mobile:nm(r.p1_mobile)},{club_id:PP.cid,pair_id:pr[0].id,name:r.p2_name,mobile:nm(r.p2_mobile)}]});
+await setSt(id,'approved')}catch(x){alert('Could not place pair: '+x.message)}}
 async function pick(id){if(!sel){sel=id;return view()}if(sel==id){sel=null;return view()}
 const a=pairs.find(p=>p.id==sel),b=pairs.find(p=>p.id==id);
 try{await PP.api('/rest/v1/pairs?id=eq.'+a.id,{method:'PATCH',body:{tier:0,slot:0},prefer:'return=minimal'});await PP.api('/rest/v1/pairs?id=eq.'+b.id,{method:'PATCH',body:{tier:a.tier,slot:a.slot},prefer:'return=minimal'});await PP.api('/rest/v1/pairs?id=eq.'+a.id,{method:'PATCH',body:{tier:b.tier,slot:b.slot},prefer:'return=minimal'})}catch(x){alert('Swap failed: '+x.message)}sel=null;await load();view()}
