@@ -16,3 +16,12 @@ input[type=text],input[type=tel],input[type=email],input[type=password]{width:10
 .tier{display:flex;gap:6px;justify-content:center;margin:0 0 6px;flex-wrap:wrap}
 .pr{border:1px solid var(--ink);background:#fff;padding:8px 10px;font-size:14px;font-weight:600;min-width:84px;text-align:center}.pr.t1{background:var(--yellow)}.pr.sel{background:var(--orange)}
 .tn{font-size:11px;color:var(--muted);text-align:center;margin:10px 0 3px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}.hd .lg{display:flex;align-items:center;gap:10px}.hd .lg b{font:700 18px/1 "Space Grotesk"}.hd .lg span{display:block;font-size:12px;color:var(--blue);font-weight:600}.hd a{font-weight:600;font-size:14px;color:var(--ink)}
+.pyr{border:1px solid var(--ink);background:#fff;padding:14px 8px 10px}.pl{position:relative;margin:0 0 6px}.pn{position:absolute;left:2px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--muted);font-weight:600}.pw{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap}
+.pt{height:42px;display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border-radius:9px;font:600 12px/1.1 "Space Grotesk";text-align:center;padding:0 4px;overflow:hidden;border:2px solid transparent}
+.pt.top{background:var(--yellow);color:var(--ink);border-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px}.stats div{border:1px solid var(--ink);background:#fff;padding:10px 8px}.stats b{display:block;font:700 28px/1 "Space Grotesk"}.stats span{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.chip{border:1px solid var(--ink);background:#fff;padding:6px 10px;font:600 13px "Space Grotesk";cursor:pointer;border-radius:0}.chip.on{background:var(--yellow)}
+.pf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.pf span{font-size:12px;border:1px solid var(--line);padding:2px 8px;background:var(--ground)}
+select{width:100%;font:400 16px "Space Grotesk";padding:13px;border:1px solid var(--ink);background:#fff;border-radius:0}input[type=number]{width:100%;font:400 16px "Space Grotesk";padding:13px;border:1px solid var(--ink);background:#fff;border-radius:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .bt{margin:0}

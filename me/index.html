@@ -4,40 +4,60 @@
 .pt.top{background:var(--yellow);color:var(--ink);border-color:var(--blue)}.pt.me{background:var(--orange);color:var(--ink);border:2px solid var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--ink)}
 .pt.up{background:#fff;color:var(--ink);border:2px solid var(--blue);cursor:pointer}.pt.up.sel{background:var(--yellow);border-color:var(--ink)}
 .lg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:8px 0 16px}.lg span{display:flex;align-items:center;gap:6px}.k{display:inline-block;width:14px;height:14px;border-radius:4px}.k.me{background:var(--orange);border:1px solid var(--ink)}.k.up{background:#fff;border:2px solid var(--blue)}
-.act .ttl{font:700 20px/26px "Space Grotesk";margin:0 0 6px}.ttl2{font:700 18px "Space Grotesk"}select{width:100%;font:400 16px "Space Grotesk";padding:13px;border:1px solid var(--ink);background:#fff;border-radius:0}</style></head><body><main><div id="a">Loading…</div></main>
-<script src="../config.js"></script><script>
+.card .ttl,.act .ttl{font:700 20px/26px "Space Grotesk";margin:0 0 6px}.ttl2{font:700 18px "Space Grotesk"}select{width:100%;font:400 16px "Space Grotesk";padding:13px;border:1px solid var(--ink);background:#fff;border-radius:0}</style></head><body><main><div id="a">Loading…</div></main>
+<script src="../config.js"></script><script src="../auth.js"></script><script>
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A=document.getElementById('a');let S={};
 const rpc=(f,b)=>PP.api('/rest/v1/rpc/'+f,{method:'POST',body:b||{},prefer:'return=representation'});
 const nm=m=>{let d=String(m).replace(/\D/g,'');return d.startsWith('44')?d:d.startsWith('0')?'44'+d.slice(1):d};
 function msg(t,c){return t?'<div class="'+(c||'err')+'">'+E(t)+'</div>':''}
-// ---- login by text code ----
-function login(note,step,ph){A.innerHTML='<h1>Padel Pyramid</h1><p class="mu">Log in with your mobile number. We\'ll text you a 6-digit code.</p>'+msg(note)+(step==2?
-'<label>Code sent to '+E(ph)+'</label><input type="tel" id="cd" inputmode="numeric" autocomplete="one-time-code"><br><button class="bt o" id="vf">Log in</button><button class="bt" id="bk">Use a different number</button>':
-'<label>Mobile number</label><input type="tel" id="mob" autocomplete="tel" placeholder="07..."><br><button class="bt o" id="go">Text me a code</button>');
-if(step==2){vf.onclick=async()=>{try{const r=await PP.api('/auth/v1/verify',{method:'POST',body:{type:'sms',phone:'+'+ph,token:cd.value.trim()}});PP.token=r.access_token;localStorage.ppme=JSON.stringify({a:r.access_token,r:r.refresh_token,t:Date.now()+(r.expires_in-60)*1000});boot()}catch(x){login('That code did not work. '+x.message,2,ph)}};bk.onclick=()=>login()}
-else go.onclick=async()=>{const p=nm(mob.value);if(p.length<11)return login('Please enter your full mobile number.');try{await PP.api('/auth/v1/otp',{method:'POST',body:{phone:'+'+p}});login('',2,p)}catch(x){login('Could not send a code. '+x.message)}}}
-async function refresh(){const s=JSON.parse(localStorage.ppme||'null');if(!s)return false;if(s.t>Date.now()){PP.token=s.a;return true}
-try{const r=await PP.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.r}});PP.token=r.access_token;localStorage.ppme=JSON.stringify({a:r.access_token,r:r.refresh_token,t:Date.now()+(r.expires_in-60)*1000});return true}catch(e){localStorage.removeItem('ppme');return false}}
+const login=(n,s,p)=>PPAuth.login(A,n,s,p,boot),refresh=PPAuth.refresh;
 // ---- data ----
 async function boot(){if(!PP.token&&!(await refresh()))return login();
 try{await rpc('pp_sweep');const me=await PP.api('/rest/v1/players?select=*');
-if(!me.length){A.innerHTML='<h1>Not on the pyramid yet</h1><p class="mu">We couldn\'t find this number on an approved pair. If you\'ve registered, we\'ll message you once you\'re placed.</p><a class="bt" href="../">Back</a>';return}
+if(!me.length){location.href='../join/';return}
 await load();view()}catch(x){localStorage.removeItem('ppme');PP.token=null;login('Please log in again.')}}
 async function load(){const me=(await PP.api('/rest/v1/players?select=*'))[0];S.me=me;S.pairs=await PP.api('/rest/v1/pairs?club_id=eq.'+me.club_id+'&active=eq.true&order=tier,slot');S.ch=await PP.api('/rest/v1/challenges?club_id=eq.'+me.club_id+'&order=updated_at.desc&limit=60');
-S.pair=S.pairs.find(p=>p.id==me.pair_id);S.byId=Object.fromEntries(S.pairs.map(p=>[p.id,p]));S.mate=(await PP.api('/rest/v1/players?select=name&pair_id=eq.'+me.pair_id));}
+S.byId=Object.fromEntries(S.pairs.map(p=>[p.id,p]));S.pair=null;S.reqs=[];S.board=[];
+if(me.pair_id){S.pair=S.byId[me.pair_id]||(await PP.api('/rest/v1/pairs?id=eq.'+me.pair_id))[0]||null;S.mate=await PP.api('/rest/v1/players?select=name&pair_id=eq.'+me.pair_id)}
+else{S.reqs=await rpc('pp_requests')||[];S.board=await rpc('pp_board')||[]}}
 const nameOf=id=>(S.byId[id]||{name:'Pair'}).name;
 const mineCh=()=>S.ch.filter(c=>c.challenger==S.pair.id||c.defender==S.pair.id);
 const live=()=>mineCh().find(c=>['pending','accepted','score_entered'].includes(c.status));
 const hrs=t=>{const h=Math.max(0,Math.round((new Date(t)-Date.now())/36e5));return h>=48?Math.round(h/24)+' days':h+' hours'};
 const wa=(num,t)=>'https://wa.me/'+num+'?text='+encodeURIComponent(t);
+
+let bf={g:'',s:''};
+const lvl=x=>x.level==null?'Level not given':'Level '+Number(x.level).toFixed(2)+(x.level_at?' · '+new Date(x.level_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'');
+const AVN={wkm:'Weekday mornings',wke:'Weekday evenings',wkd:'Weekends'},ITN={casual:'Casual',regular:'Regular',competitive:'Competitive'};
+function hdr(){return '<div class="hd"><div class="lg"><b>Padel Pyramid</b></div><a href="../join/?edit=1">Edit profile</a></div>'}
+function findView(m){const me=S.me;let h=hdr()+msg(m)+'<h1>Find your partner</h1><p class="mu">Hi '+E(me.name.split(' ')[0])+'. To enter the pyramid you need a partner. Invite someone you know, or team up with a player from the board.</p>';
+const inc=S.reqs.filter(r=>r.direction=='in'),out=S.reqs.filter(r=>r.direction=='out');
+if(inc.length)h+='<h2>Requests for you</h2>'+inc.map(r=>'<div class="card y"><p class="ttl"><b>'+E(r.other_name)+'</b> wants to team up with you.</p><button class="bt o" data-rq="'+r.id+'" data-ok="1">Accept</button><button class="bt" data-rq="'+r.id+'" data-ok="0">Decline</button></div>').join('');
+if(out.length)h+='<h2>Waiting for a reply</h2>'+out.map(r=>'<div class="row">Waiting for <b>'+E(r.other_name)+'</b><br><button class="bt s" style="margin-top:8px" data-cx="'+r.id+'">Cancel</button></div>').join('');
+h+='<h2>Already have a partner?</h2><div class="card"><label style="margin-top:0">Partner\'s mobile</label><input type="tel" id="pm" placeholder="07..." autocomplete="off"><br><button class="bt o" id="inv">Send invite</button><p class="sm mu" style="margin:0">Ask them to open this site and log in with that number. We don\'t text them for you yet.</p></div>';
+h+='<h2>Partner board</h2>'+(me.looking?'<div class="ok">You\'re on the board. <button class="bt s" id="lk" data-v="0" style="margin:8px 0 0">Take me off</button></div>':'<button class="bt y" id="lk" data-v="1">Put me on the board</button>');
+const g=[['','All'],['F','Women'],['M','Men']],sd=[['','Any side'],['left','Left'],['right','Right']];
+h+='<div class="chips">'+g.map(([v,l])=>'<button class="chip'+(bf.g==v?' on':'')+'" data-fg="'+v+'">'+l+'</button>').join('')+'</div><div class="chips">'+sd.map(([v,l])=>'<button class="chip'+(bf.s==v?' on':'')+'" data-fs="'+v+'">'+l+'</button>').join('')+'</div>';
+const list=S.board.filter(x=>(!bf.g||x.gender==bf.g)&&(!bf.s||x.side==bf.s||x.side=='either'));
+h+=list.length?list.map(x=>'<div class="card"><p class="ttl">'+E(x.name)+'</p><p class="mu" style="margin:0">'+lvl(x)+'</p><div class="pf">'+[x.age_band,x.gender=='F'?'Female':x.gender=='M'?'Male':'',x.side?'Side: '+x.side:'',ITN[x.intent]].concat((x.availability||[]).map(v=>AVN[v])).filter(Boolean).map(t=>'<span>'+E(t)+'</span>').join('')+'</div><button class="bt s o" data-tu="'+x.id+'">Team up</button></div>').join(''):'<p class="mu">Nobody on the board matches yet.</p>';
+h+='<p style="margin-top:20px"><a class="bt" href="../">Back to the hub</a><button class="bt" id="lo">Log out</button></p>';A.innerHTML=h;wire2()}
+function waitView(m){const mates=(S.mate||[]).map(x=>x.name);let h=hdr()+msg(m)+'<div class="who"><div class="tag">Waiting list</div><div class="big">'+E(S.pair.name)+'</div></div><div class="card y"><p class="ttl">You\'re in the queue.</p><p class="mu" style="margin:0">Just Play Padel will place your pair on the pyramid at a tier that suits your levels. We\'ll message you on WhatsApp when you\'re in.</p></div><h2>Your pair</h2>'+mates.map(n=>'<div class="row"><b>'+E(n)+'</b></div>').join('')+'<p style="margin-top:20px"><a class="bt" href="../play/">See the pyramid</a><button class="bt" id="lo">Log out</button></p>';A.innerHTML=h;wire2()}
+function wire2(){document.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>act(()=>rpc('pp_request_respond',{rid:b.dataset.rq,accept:b.dataset.ok=='1'}),b));
+document.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>act(()=>rpc('pp_cancel_request',{rid:b.dataset.cx}),b));
+document.querySelectorAll('[data-tu]').forEach(b=>b.onclick=()=>act(()=>rpc('pp_teamup',{target:b.dataset.tu}),b));
+document.querySelectorAll('[data-fg]').forEach(b=>b.onclick=()=>{bf.g=b.dataset.fg;view()});document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{bf.s=b.dataset.fs;view()});
+const iv=document.getElementById('inv');if(iv)iv.onclick=()=>act(()=>rpc('pp_invite',{partner_mobile:document.getElementById('pm').value}),iv);
+const lk=document.getElementById('lk');if(lk)lk.onclick=()=>act(()=>rpc('pp_set_looking',{v:lk.dataset.v=='1'}),lk);
+document.getElementById('lo').onclick=()=>{localStorage.removeItem('ppme');PP.token=null;login()}}
+
 let selId=null;
 const ini=n=>n.split('&').map(s=>s.trim()[0]||'').join('&');
 function pyrHTML(canPick){const p=S.pair,t={};S.pairs.forEach(x=>(t[x.tier]=t[x.tier]||[]).push(x));
 return Object.keys(t).sort((a,b)=>a-b).map(k=>{const row=t[k].sort((a,b)=>a.slot-b.slot),n=row.length,w=Math.max(34,Math.min(96,Math.floor((296-6*(n-1))/n))),full=w>=70;
 return '<div class="pl"><span class="pn">'+k+'</span><div class="pw">'+row.map(x=>{const me=x.id==p.id,up=canPick&&x.tier==p.tier-1;
 return '<div class="pt'+(k==1?' top':'')+(me?' me':'')+(up?' up':'')+(selId==x.id?' sel':'')+'" style="width:'+w+'px"'+(up?' data-pt="'+x.id+'"':'')+' title="'+E(x.name)+'">'+E(full?x.name:ini(x.name))+'</div>'}).join('')+'</div></div>'}).join('')}
-function view(m){const p=S.pair,c=live();
+function view(m){if(!S.pair)return findView(m);if(!S.pair.active)return waitView(m);const p=S.pair,c=live();
 const mark='<svg viewBox="0 0 140 132" width="30" height="28" aria-hidden="true"><g fill="#1B57B6"><rect x="12" y="73" width="38" height="38" rx="9"/><rect x="56" y="73" width="38" height="38" rx="9"/><rect x="100" y="73" width="38" height="38" rx="9"/><rect x="34" y="29" width="38" height="38" rx="9"/><rect x="78" y="29" width="38" height="38" rx="9"/></g><rect x="52.5" y="-13.5" width="33" height="33" rx="6.5" fill="#E8F53F" stroke="#1B57B6" stroke-width="5" transform="translate(0 22)"/></svg>';
 let h='<div class="hd">'+mark+'<b>Padel Pyramid</b></div>'+msg(m);
 h+='<div class="who"><div class="tag">Tier '+p.tier+'</div><div class="big">'+E(p.name)+'</div></div>';

@@ -1,0 +1,14 @@
+window.PPAuth={
+nm:m=>{let d=String(m).replace(/\D/g,'');return d.startsWith('44')?d:d.startsWith('0')?'44'+d.slice(1):d},
+E:s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+save(r){localStorage.ppme=JSON.stringify({a:r.access_token,r:r.refresh_token,t:Date.now()+(r.expires_in-60)*1000});PP.token=r.access_token},
+async refresh(){const s=JSON.parse(localStorage.ppme||'null');if(!s)return false;if(s.t>Date.now()){PP.token=s.a;return true}
+try{const r=await PP.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.r}});PPAuth.save(r);return true}catch(e){localStorage.removeItem('ppme');return false}},
+logout(){localStorage.removeItem('ppme');PP.token=null},
+login(A,note,step,ph,done,title){const E=PPAuth.E;
+A.innerHTML='<h1>'+E(title||'Padel Pyramid')+'</h1><p class="mu">Log in with your mobile number. We\'ll text you a 6-digit code.</p>'+(note?'<div class="err">'+E(note)+'</div>':'')+(step==2?
+'<label>Code sent to +'+E(ph)+'</label><input type="tel" id="pa-cd" inputmode="numeric" autocomplete="one-time-code"><br><button class="bt o" id="pa-vf">Log in</button><button class="bt" id="pa-bk">Use a different number</button>':
+'<label>Mobile number</label><input type="tel" id="pa-mob" autocomplete="tel" placeholder="07..."><br><button class="bt o" id="pa-go">Text me a code</button>');
+if(step==2){document.getElementById('pa-vf').onclick=async()=>{try{const r=await PP.api('/auth/v1/verify',{method:'POST',body:{type:'sms',phone:'+'+ph,token:document.getElementById('pa-cd').value.trim()}});PPAuth.save(r);done()}catch(x){PPAuth.login(A,'That code did not work. '+x.message,2,ph,done,title)}};document.getElementById('pa-bk').onclick=()=>PPAuth.login(A,'',1,null,done,title)}
+else document.getElementById('pa-go').onclick=async()=>{const p=PPAuth.nm(document.getElementById('pa-mob').value);if(p.length<11)return PPAuth.login(A,'Please enter your full mobile number.',1,null,done,title);try{await PP.api('/auth/v1/otp',{method:'POST',body:{phone:'+'+p}});PPAuth.login(A,'',2,p,done,title)}catch(x){PPAuth.login(A,'Could not send a code. '+x.message,1,null,done,title)}}}
+};
