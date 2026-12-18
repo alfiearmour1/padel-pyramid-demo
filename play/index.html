@@ -2,4 +2,4 @@
 <h1>Padel Pyramid</h1><p class="mu">Just Play Padel · live standings</p><div id="p">Loading…</div>
 <a class="bt" href="../">Back</a></main>
 <script src="../config.js"></script><script src="../pyr.js"></script>
-<script>(async()=>{try{const c=await PP.club_();const ps=await PP.api('/rest/v1/pairs?club_id=eq.'+c+'&active=eq.true&order=tier,slot');p.innerHTML=pyr(ps)||'<p class="mu">No pairs on the pyramid yet. Registrations are open.</p>'}catch(e){p.innerHTML='<div class="err">Could not load the pyramid.</div>'}})()</script></body></html>
+<script>(async()=>{try{const c=await PP.club_();const ps=await PP.api('/rest/v1/pairs?club_id=eq.'+c+'&active=eq.true&order=tier,slot');p.innerHTML=ps.length?'<div class="pyr">'+pyrTiles(ps)+'</div><p class="mu sm" style="margin:10px 0 14px">'+ps.length+' pairs on the pyramid. Yellow is the top tier.</p><div style="height:14px"></div>':'<p class="mu">No pairs on the pyramid yet. Registrations are open.</p>'}catch(e){p.innerHTML='<div class="err">Could not load the pyramid.</div>'}})()</script></body></html>
