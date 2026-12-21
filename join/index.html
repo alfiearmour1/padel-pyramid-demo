@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Join · Padel Pyramid</title><link rel="stylesheet" href="../pp.css"><style>main{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}.ck span{font-weight:400}.dob{display:flex;gap:10px}.dob label{flex:1;margin:0;font-weight:400;font-size:14px}.dob label:last-child{flex:1.5}.dob input{width:100%;box-sizing:border-box;margin-top:4px}.opt{display:flex;gap:8px;flex-wrap:wrap}.opt label{display:flex;align-items:center;gap:6px;font-weight:400;border:1px solid var(--ink);background:#fff;padding:10px 12px;margin:0;cursor:pointer}.opt input{width:18px;height:18px;margin:0}</style></head><body><main><div id="a">Loading…</div></main>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Join · Padel Pyramid</title><link rel="stylesheet" href="../pp.css"><style>main{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}.ck span{font-weight:400}#db{font-size:20px;letter-spacing:.04em}#dbs{min-height:22px;margin-top:6px;font-weight:600;font-size:15px}#dbs.good{color:#1B57B6}#dbs.bad{color:#B3261E}.opt{display:flex;gap:8px;flex-wrap:wrap}.opt label{display:flex;align-items:center;gap:6px;font-weight:400;border:1px solid var(--ink);background:#fff;padding:10px 12px;margin:0;cursor:pointer}.opt input{width:18px;height:18px;margin:0}</style></head><body><main><div id="a">Loading…</div></main>
 <script src="../config.js?v=4"></script><script src="../auth.js?v=4"></script>
 <script>
 const E=PPAuth.E,A=document.getElementById('a'),EDIT=location.search.includes('edit');let ME=null;
@@ -12,14 +12,22 @@ window.addEventListener('pageshow',e=>{if(e.persisted){A.innerHTML='Loading…';
 const AV=[['wkm','Weekday daytimes'],['wke','Weekday evenings'],['wkd','Weekends']];
 // show a problem without wiping what has been typed
 function warn(t){let w=document.getElementById('wn');if(!w){w=document.createElement('div');w.id='wn';w.className='err';A.querySelector('h1').after(w)}w.textContent=t;w.scrollIntoView({block:'center'})}
-function getDob(){const g=i=>document.getElementById(i).value.trim(),d=+g('dd'),m=+g('dm'),y=+g('dy');if(!d||!m||!y||g('dy').length!=4)return{err:'Please enter your full date of birth, like 14 03 1998.'};
-const t=new Date(y,m-1,d);if(t.getDate()!=d||t.getMonth()!=m-1||y<1900||t>new Date())return{err:'Please check your date of birth.'};
-if(new Date(y+18,m-1,d)>new Date())return{err:'You need to be 18 or over to join.'};return{v:y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}}
+// type digits only: slashes and leading zeros are added for you
+function dobFmt(v){const iso=v.match(/^(\d{4})-(\d\d)-(\d\d)$/);if(iso)v=iso[3]+iso[2]+iso[1];const p=['','',''],n=[2,2,4];let k=0;
+for(const c of v){if(k>2)break;if(/\d/.test(c)){if(p[k].length<n[k])p[k]+=c;if((k==0&&p[0].length==1&&c>'3')||(k==1&&p[1].length==1&&c>'1'))p[k]='0'+c;if(p[k].length==n[k])k++}else if(p[k]&&k<2){p[k]=p[k].padStart(2,'0');k++}}
+return p[0]+(p[0].length==2?' / ':'')+p[1]+(p[1].length==2?' / ':'')+p[2]}
+function getDob(){const q=document.getElementById('db').value.match(/^\s*(\d{1,2})\D+(\d{1,2})\D+(\d{4})\s*$/);if(!q)return{part:1,err:'Please enter your full date of birth, like 14 / 03 / 1998.'};
+const d=+q[1],m=+q[2],y=+q[3],n=new Date(),t=new Date(y,m-1,d);if(t.getDate()!=d||t.getMonth()!=m-1||y<1900||t>n)return{err:'That date doesn\'t look right. Use day, month, then year.'};
+let age=n.getFullYear()-y;if(n<new Date(n.getFullYear(),m-1,d))age--;if(age<18)return{err:'You need to be 18 or over to join.'};
+return{v:y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),say:t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' · age '+age}}
+function wireDob(){const i=document.getElementById('db'),s=document.getElementById('dbs');const show=()=>{const r=getDob();s.className=r.say?'good':r.part?'':'bad';s.textContent=r.say||(r.part?'':r.err)};
+i.oninput=e=>{const del=(e.inputType||'').startsWith('delete');if(del)i.value=i.value.replace(/\s*\/?\s*$/,'');else if(i.selectionStart==i.value.length)i.value=dobFmt(i.value);show()};
+i.onblur=()=>{if(i.value.trim()){const r=getDob();if(r.part){s.className='bad';s.textContent=r.err}}};show()}
 function form(note){const m=ME||{};
 A.innerHTML='<h1>'+(EDIT?'Your profile':'Join the Padel Pyramid')+'</h1><p class="mu">'+(EDIT?'Update how you appear to other players.':'Tell us a bit about you. Your partner fills in their own details, so you each have your own log-in.')+'</p>'+(note?'<div class="err">'+E(note)+'</div>':'')+
 '<label>Your name</label><input type="text" id="nm" autocomplete="name" value="'+E(m.name||'')+'">'+
 '<label>Playtomic level</label><input type="number" id="lv" step="0.01" min="0" max="7" placeholder="e.g. 3.2" value="'+(m.level??'')+'"><label class="ck"><input type="checkbox" id="nl"'+(m.id&&m.level==null?' checked':'')+'><span>I don\'t know my level</span></label><p class="sm mu" style="margin:-6px 0 0">Find it in the Playtomic app under your profile. We save today\'s date with it.</p>'+
-'<label>Date of birth</label><div class="dob">'+[['dd','Day','DD',2,'bday-day'],['dm','Month','MM',2,'bday-month'],['dy','Year','YYYY',4,'bday-year']].map(([id,l,p,n,ac],i)=>'<label for="'+id+'">'+l+'<input type="text" inputmode="numeric" id="'+id+'" maxlength="'+n+'" placeholder="'+p+'" autocomplete="'+ac+'" value="'+(m.dob?m.dob.split('-')[2-i]:'')+'"></label>').join('')+'</div><p class="sm mu" style="margin:6px 0 0">You need to be 18 or over. Other players only see your age, never your date of birth or mobile number.</p>'+
+'<label for="db">Date of birth</label><input type="text" inputmode="numeric" id="db" autocomplete="bday" placeholder="DD / MM / YYYY" maxlength="14" aria-describedby="dbs" value="'+(m.dob?dobFmt(m.dob):'')+'"><div id="dbs" aria-live="polite"></div><p class="sm mu" style="margin:6px 0 0">You need to be 18 or over. Other players only see your age, never your date of birth or mobile number.</p>'+
 '<label>Gender</label><div class="opt">'+[['F','Female'],['M','Male'],['','Prefer not to say']].map(([v,l])=>'<label><input type="radio" name="gn" value="'+v+'"'+((m.gender||'')==v&&(m.id||v=='')?' checked':'')+'>'+l+'</label>').join('')+'</div>'+
 '<label>Preferred side</label><select id="sd"><option value="">Choose…</option>'+[['left','Left'],['right','Right'],['either','Either']].map(([v,l])=>'<option value="'+v+'"'+(m.side==v?' selected':'')+'>'+l+'</option>').join('')+'</select>'+
 '<label>When can you usually play?</label><div class="opt">'+AV.map(([v,l])=>'<label><input type="checkbox" name="av" value="'+v+'"'+((m.availability||[]).includes(v)?' checked':'')+'>'+l+'</label>').join('')+'</div>'+
@@ -28,7 +36,7 @@ A.innerHTML='<h1>'+(EDIT?'Your profile':'Join the Padel Pyramid')+'</h1><p class
 '<label class="ck"><input type="checkbox" id="wa"'+(m.whatsapp_ok?' checked':'')+'><span>You can message me on WhatsApp about the Padel Pyramid</span></label>'+
 (EDIT?'<button class="bt o" id="sv">Save</button><a class="bt" href="../me/">Back</a>':'<h2>Do you have a partner?</h2><div class="two"><button class="bt o" id="hv">I have a partner</button><button class="bt y" id="nd">I need a partner</button></div>')+
 '<p class="sm mu" style="margin-top:14px">We only use your details to run the Pyramid at Just Play Padel and to message you about it.</p>';
-const nl=document.getElementById('nl'),lv=document.getElementById('lv');nl.onchange=()=>{lv.disabled=nl.checked;if(nl.checked)lv.value=''};if(nl.checked)lv.disabled=true;
+wireDob();const nl=document.getElementById('nl'),lv=document.getElementById('lv');nl.onchange=()=>{lv.disabled=nl.checked;if(nl.checked)lv.value=''};if(nl.checked)lv.disabled=true;
 const go=async(looking,next)=>{const v=id=>document.getElementById(id);const gn=(document.querySelector('input[name=gn]:checked')||{}).value;
 const dob=getDob();if(dob.err)return warn(dob.err);
 const lvl=v('nl').checked||v('lv').value===''?null:parseFloat(v('lv').value);if(lvl!=null&&(isNaN(lvl)||lvl<0||lvl>7))return warn('Level should be between 0 and 7.');
