@@ -15,10 +15,12 @@
 <li><i>2</i><div><b>Get placed.</b><br><span class="mu">New pairs wait for a place, then start on the pyramid at a tier that suits your level.</span></div></li>
 <li><i>3</i><div><b>Challenge the tier above.</b><br><span class="mu">Agree a time, book your court on Playtomic, then enter the score. Win and you swap places. Lose and nothing changes.</span></div></li></ol>
 <p class="ft"><a href="app/">Try the demo</a> · Padel Pyramid is run by Just Play Padel, Wennington. We only use your details to run the Pyramid and to message you about it on WhatsApp.</p>
-</main><script src="config.js"></script><script src="pyr.js"></script>
+</main><script src="config.js?v=4"></script><script src="pyr.js"></script>
 <script>(async()=>{try{const c=await PP.club_();
 const[ps,hb]=await Promise.all([PP.api('/rest/v1/pairs?club_id=eq.'+c+'&active=eq.true&order=tier,slot'),PP.api('/rest/v1/rpc/pp_hub',{method:'POST',body:{}})]);
 const h=hb||{};st.innerHTML='<div><b>'+(h.pairs||0)+'</b><span>pairs on the pyramid</span></div><div><b>'+(h.waiting||0)+'</b><span>waiting for a place</span></div><div><b>'+(h.looking||0)+'</b><span>looking for a partner</span></div>';
 py.innerHTML=ps.length?'<div class="pyr">'+pyrTiles(ps)+'</div>':'<div class="row"><p class="mu" style="margin:0">The pyramid opens soon. Join now to get a place.</p></div>';
 if(h.looking)pb.innerHTML='<p style="margin:0 0 10px"><b>'+h.looking+' '+(h.looking==1?'player is':'players are')+' looking for a partner.</b></p><a class="bt s y" href="join/">Join and see them</a>'}catch(e){st.innerHTML='';py.innerHTML=''}})()
+// already logged in on this phone: go to your own area instead of Join
+if(localStorage.ppme){const j=document.querySelector('a.bt.o[href="join/"]');if(j){j.href='me/';j.textContent='Go to my area'}}
 if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>{if(/padel-pyramid-demo\/$/.test(x.scope))x.unregister()}))</script></body></html>

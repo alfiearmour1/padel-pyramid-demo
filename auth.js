@@ -3,7 +3,11 @@ nm:m=>{let d=String(m).replace(/\D/g,'');return d.startsWith('44')?d:d.startsWit
 E:s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
 save(r){localStorage.ppme=JSON.stringify({a:r.access_token,r:r.refresh_token,t:Date.now()+(r.expires_in-60)*1000});PP.token=r.access_token},
 async refresh(){const s=JSON.parse(localStorage.ppme||'null');if(!s)return false;if(s.t>Date.now()){PP.token=s.a;return true}
-try{const r=await PP.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.r}});PPAuth.save(r);return true}catch(e){localStorage.removeItem('ppme');return false}},
+try{const r=await PP.api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.r}});PPAuth.save(r);return true}catch(e){if(e.status>=400&&e.status<500){localStorage.removeItem('ppme');return false}throw e}},
+// the row that belongs to the logged-in number (a pair can also see each other's row)
+mine(rows){let ph='';try{ph=JSON.parse(atob(PP.token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).phone||''}catch(e){}ph=ph.replace(/\D/g,'');return rows.find(r=>r.mobile==ph)||null},
+// only a rejected log-in logs you out; anything else offers a retry
+fail(A,x,again,relog){if(x.status==401){PPAuth.logout();return relog()}A.innerHTML='<h1>That didn\'t load</h1><p class="mu">Check your connection and try again.</p><div class="err">'+PPAuth.E(x.name=='TimeoutError'?'The club system took too long to answer.':x.message)+'</div><button class="bt o" id="pa-re">Try again</button><a class="bt" href="../">Back to the hub</a>';document.getElementById('pa-re').onclick=()=>{A.innerHTML='Loading…';again()}},
 logout(){localStorage.removeItem('ppme');PP.token=null},
 login(A,note,step,ph,done,title){const E=PPAuth.E;
 A.innerHTML='<h1>'+E(title||'Padel Pyramid')+'</h1><p class="mu">Log in with your mobile number. We\'ll text you a 6-digit code.</p>'+(note?'<div class="err">'+E(note)+'</div>':'')+(step==2?

@@ -5,7 +5,7 @@
 .pt.up{background:#fff;color:var(--ink);border:2px solid var(--blue);cursor:pointer}.pt.up.sel{background:var(--yellow);border-color:var(--ink)}
 .lg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:8px 0 16px}.lg span{display:flex;align-items:center;gap:6px}.k{display:inline-block;width:14px;height:14px;border-radius:4px}.k.me{background:var(--orange);border:1px solid var(--ink)}.k.up{background:#fff;border:2px solid var(--blue)}
 .card .ttl,.act .ttl{font:700 20px/26px "Space Grotesk";margin:0 0 6px}.ttl2{font:700 18px "Space Grotesk"}select{width:100%;font:400 16px "Space Grotesk";padding:13px;border:1px solid var(--ink);background:#fff;border-radius:0}</style></head><body><main><div id="a">Loading…</div></main>
-<script src="../config.js"></script><script src="../auth.js"></script><script>
+<script src="../config.js?v=4"></script><script src="../auth.js?v=4"></script><script>
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A=document.getElementById('a');let S={};
 const rpc=(f,b)=>PP.api('/rest/v1/rpc/'+f,{method:'POST',body:b||{},prefer:'return=representation'});
@@ -13,11 +13,11 @@ const nm=m=>{let d=String(m).replace(/\D/g,'');return d.startsWith('44')?d:d.sta
 function msg(t,c){return t?'<div class="'+(c||'err')+'">'+E(t)+'</div>':''}
 const login=(n,s,p)=>PPAuth.login(A,n,s,p,boot),refresh=PPAuth.refresh;
 // ---- data ----
-async function boot(){if(!PP.token&&!(await refresh()))return login();
-try{await rpc('pp_sweep');const me=await PP.api('/rest/v1/players?select=*');
-if(!me.length){location.href='../join/';return}
-await load();view()}catch(x){localStorage.removeItem('ppme');PP.token=null;login('Please log in again.')}}
-async function load(){const me=(await PP.api('/rest/v1/players?select=*'))[0];S.me=me;S.pairs=await PP.api('/rest/v1/pairs?club_id=eq.'+me.club_id+'&active=eq.true&order=tier,slot');S.ch=await PP.api('/rest/v1/challenges?club_id=eq.'+me.club_id+'&order=updated_at.desc&limit=60');
+async function boot(){try{if(!PP.token&&!(await refresh()))return login();
+await rpc('pp_sweep');if(!PPAuth.mine(await PP.api('/rest/v1/players?select=*'))){location.replace('../join/');return}
+await load();view()}catch(x){PPAuth.fail(A,x,boot,()=>login('Please log in again.'))}}
+window.addEventListener('pageshow',e=>{if(e.persisted){A.innerHTML='Loading…';PP.token=null;boot()}});
+async function load(){const me=PPAuth.mine(await PP.api('/rest/v1/players?select=*'));S.me=me;S.pairs=await PP.api('/rest/v1/pairs?club_id=eq.'+me.club_id+'&active=eq.true&order=tier,slot');S.ch=await PP.api('/rest/v1/challenges?club_id=eq.'+me.club_id+'&order=updated_at.desc&limit=60');
 S.byId=Object.fromEntries(S.pairs.map(p=>[p.id,p]));S.pair=null;S.reqs=[];S.board=[];
 if(me.pair_id){S.pair=S.byId[me.pair_id]||(await PP.api('/rest/v1/pairs?id=eq.'+me.pair_id))[0]||null;S.mate=await PP.api('/rest/v1/players?select=name&pair_id=eq.'+me.pair_id)}
 else{S.reqs=await rpc('pp_requests')||[];S.board=await rpc('pp_board')||[]}}
@@ -29,7 +29,7 @@ const wa=(num,t)=>'https://wa.me/'+num+'?text='+encodeURIComponent(t);
 
 let bf={g:'',s:''};
 const lvl=x=>x.level==null?'Level not given':'Level '+Number(x.level).toFixed(2)+(x.level_at?' · '+new Date(x.level_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'');
-const AVN={wkm:'Weekday mornings',wke:'Weekday evenings',wkd:'Weekends'},ITN={casual:'Casual',regular:'Regular',competitive:'Competitive'};
+const AVN={wkm:'Weekday daytimes',wke:'Weekday evenings',wkd:'Weekends'},ITN={casual:'Casual',regular:'Regular',competitive:'Competitive'};
 function hdr(){return '<div class="hd"><div class="lg"><b>Padel Pyramid</b></div><a href="../join/?edit=1">Edit profile</a></div>'}
 function findView(m){const me=S.me;let h=hdr()+msg(m)+'<h1>Find your partner</h1><p class="mu">Hi '+E(me.name.split(' ')[0])+'. To enter the pyramid you need a partner. Invite someone you know, or team up with a player from the board.</p>';
 const inc=S.reqs.filter(r=>r.direction=='in'),out=S.reqs.filter(r=>r.direction=='out');
@@ -40,7 +40,7 @@ h+='<h2>Partner board</h2>'+(me.looking?'<div class="ok">You\'re on the board. <
 const g=[['','All'],['F','Women'],['M','Men']],sd=[['','Any side'],['left','Left'],['right','Right']];
 h+='<div class="chips">'+g.map(([v,l])=>'<button class="chip'+(bf.g==v?' on':'')+'" data-fg="'+v+'">'+l+'</button>').join('')+'</div><div class="chips">'+sd.map(([v,l])=>'<button class="chip'+(bf.s==v?' on':'')+'" data-fs="'+v+'">'+l+'</button>').join('')+'</div>';
 const list=S.board.filter(x=>(!bf.g||x.gender==bf.g)&&(!bf.s||x.side==bf.s||x.side=='either'));
-h+=list.length?list.map(x=>'<div class="card"><p class="ttl">'+E(x.name)+'</p><p class="mu" style="margin:0">'+lvl(x)+'</p><div class="pf">'+[x.age_band,x.gender=='F'?'Female':x.gender=='M'?'Male':'',x.side?'Side: '+x.side:'',ITN[x.intent]].concat((x.availability||[]).map(v=>AVN[v])).filter(Boolean).map(t=>'<span>'+E(t)+'</span>').join('')+'</div><button class="bt s o" data-tu="'+x.id+'">Team up</button></div>').join(''):'<p class="mu">Nobody on the board matches yet.</p>';
+h+=list.length?list.map(x=>'<div class="card"><p class="ttl">'+E(x.name)+'</p><p class="mu" style="margin:0">'+lvl(x)+'</p><div class="pf">'+[x.age?'Age '+x.age:'',x.gender=='F'?'Female':x.gender=='M'?'Male':'',x.side?'Side: '+x.side:'',ITN[x.intent]].concat((x.availability||[]).map(v=>AVN[v])).filter(Boolean).map(t=>'<span>'+E(t)+'</span>').join('')+'</div><button class="bt s o" data-tu="'+x.id+'">Team up</button></div>').join(''):'<p class="mu">Nobody on the board matches yet.</p>';
 h+='<p style="margin-top:20px"><a class="bt" href="../">Back to the hub</a><button class="bt" id="lo">Log out</button></p>';A.innerHTML=h;wire2()}
 function waitView(m){const mates=(S.mate||[]).map(x=>x.name);let h=hdr()+msg(m)+'<div class="who"><div class="tag">Waiting list</div><div class="big">'+E(S.pair.name)+'</div></div><div class="card y"><p class="ttl">You\'re in the queue.</p><p class="mu" style="margin:0">Just Play Padel will place your pair on the pyramid at a tier that suits your levels. We\'ll message you on WhatsApp when you\'re in.</p></div><h2>Your pair</h2>'+mates.map(n=>'<div class="row"><b>'+E(n)+'</b></div>').join('')+'<p style="margin-top:20px"><a class="bt" href="../play/">See the pyramid</a><button class="bt" id="lo">Log out</button></p>';A.innerHTML=h;wire2()}
 function wire2(){document.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>act(()=>rpc('pp_request_respond',{rid:b.dataset.rq,accept:b.dataset.ok=='1'}),b));

@@ -1,29 +1,38 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Join · Padel Pyramid</title><link rel="stylesheet" href="../pp.css"><style>main{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}.ck span{font-weight:400}.opt{display:flex;gap:8px;flex-wrap:wrap}.opt label{display:flex;align-items:center;gap:6px;font-weight:400;border:1px solid var(--ink);background:#fff;padding:10px 12px;margin:0;cursor:pointer}.opt input{width:18px;height:18px;margin:0}</style></head><body><main><div id="a">Loading…</div></main>
-<script src="../config.js"></script><script src="../auth.js"></script>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Join · Padel Pyramid</title><link rel="stylesheet" href="../pp.css"><style>main{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}.ck span{font-weight:400}.dob{display:flex;gap:10px}.dob label{flex:1;margin:0;font-weight:400;font-size:14px}.dob label:last-child{flex:1.5}.dob input{width:100%;box-sizing:border-box;margin-top:4px}.opt{display:flex;gap:8px;flex-wrap:wrap}.opt label{display:flex;align-items:center;gap:6px;font-weight:400;border:1px solid var(--ink);background:#fff;padding:10px 12px;margin:0;cursor:pointer}.opt input{width:18px;height:18px;margin:0}</style></head><body><main><div id="a">Loading…</div></main>
+<script src="../config.js?v=4"></script><script src="../auth.js?v=4"></script>
 <script>
 const E=PPAuth.E,A=document.getElementById('a'),EDIT=location.search.includes('edit');let ME=null;
 const rpc=(f,b)=>PP.api('/rest/v1/rpc/'+f,{method:'POST',body:b||{}});
-async function boot(){if(!PP.token&&!(await PPAuth.refresh()))return PPAuth.login(A,'',1,null,boot,'Join the Padel Pyramid');
-try{const me=await PP.api('/rest/v1/players?select=*');ME=me[0]||null;if(ME&&!EDIT){location.href='../me/';return}form()}catch(x){PPAuth.logout();PPAuth.login(A,'Please log in again.',1,null,boot,'Join the Padel Pyramid')}}
-const AGES=['18-24','25-34','35-44','45-54','55+'],AV=[['wkm','Weekday mornings'],['wke','Weekday evenings'],['wkd','Weekends']];
+async function boot(){try{if(!PP.token&&!(await PPAuth.refresh()))return PPAuth.login(A,'',1,null,boot,'Join the Padel Pyramid');
+ME=PPAuth.mine(await PP.api('/rest/v1/players?select=*'));if(ME&&!EDIT){location.replace('../me/');return}
+if(ME)try{const v=(await PP.api('/rest/v1/player_private?select=dob&player_id=eq.'+ME.id))[0];ME.dob=v&&v.dob}catch(e){}
+form()}catch(x){PPAuth.fail(A,x,boot,()=>PPAuth.login(A,'Please log in again.',1,null,boot,'Join the Padel Pyramid'))}}
+// Back button can restore a frozen copy of this page: start it again
+window.addEventListener('pageshow',e=>{if(e.persisted){A.innerHTML='Loading…';PP.token=null;boot()}});
+const AV=[['wkm','Weekday daytimes'],['wke','Weekday evenings'],['wkd','Weekends']];
+// show a problem without wiping what has been typed
+function warn(t){let w=document.getElementById('wn');if(!w){w=document.createElement('div');w.id='wn';w.className='err';A.querySelector('h1').after(w)}w.textContent=t;w.scrollIntoView({block:'center'})}
+function getDob(){const g=i=>document.getElementById(i).value.trim(),d=+g('dd'),m=+g('dm'),y=+g('dy');if(!d||!m||!y||g('dy').length!=4)return{err:'Please enter your full date of birth, like 14 03 1998.'};
+const t=new Date(y,m-1,d);if(t.getDate()!=d||t.getMonth()!=m-1||y<1900||t>new Date())return{err:'Please check your date of birth.'};
+if(new Date(y+18,m-1,d)>new Date())return{err:'You need to be 18 or over to join.'};return{v:y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}}
 function form(note){const m=ME||{};
 A.innerHTML='<h1>'+(EDIT?'Your profile':'Join the Padel Pyramid')+'</h1><p class="mu">'+(EDIT?'Update how you appear to other players.':'Tell us a bit about you. Your partner fills in their own details, so you each have your own log-in.')+'</p>'+(note?'<div class="err">'+E(note)+'</div>':'')+
 '<label>Your name</label><input type="text" id="nm" autocomplete="name" value="'+E(m.name||'')+'">'+
 '<label>Playtomic level</label><input type="number" id="lv" step="0.01" min="0" max="7" placeholder="e.g. 3.2" value="'+(m.level??'')+'"><label class="ck"><input type="checkbox" id="nl"'+(m.id&&m.level==null?' checked':'')+'><span>I don\'t know my level</span></label><p class="sm mu" style="margin:-6px 0 0">Find it in the Playtomic app under your profile. We save today\'s date with it.</p>'+
-'<label>Age</label><select id="ag"><option value="">Choose…</option>'+AGES.map(a=>'<option'+(m.age_band==a?' selected':'')+'>'+a+'</option>').join('')+'</select><p class="sm mu" style="margin:6px 0 0">Optional details like this only help partner matching. Other members never see your mobile number.</p>'+
+'<label>Date of birth</label><div class="dob">'+[['dd','Day','DD',2,'bday-day'],['dm','Month','MM',2,'bday-month'],['dy','Year','YYYY',4,'bday-year']].map(([id,l,p,n,ac],i)=>'<label for="'+id+'">'+l+'<input type="text" inputmode="numeric" id="'+id+'" maxlength="'+n+'" placeholder="'+p+'" autocomplete="'+ac+'" value="'+(m.dob?m.dob.split('-')[2-i]:'')+'"></label>').join('')+'</div><p class="sm mu" style="margin:6px 0 0">You need to be 18 or over. Other players only see your age, never your date of birth or mobile number.</p>'+
 '<label>Gender</label><div class="opt">'+[['F','Female'],['M','Male'],['','Prefer not to say']].map(([v,l])=>'<label><input type="radio" name="gn" value="'+v+'"'+((m.gender||'')==v&&(m.id||v=='')?' checked':'')+'>'+l+'</label>').join('')+'</div>'+
 '<label>Preferred side</label><select id="sd"><option value="">Choose…</option>'+[['left','Left'],['right','Right'],['either','Either']].map(([v,l])=>'<option value="'+v+'"'+(m.side==v?' selected':'')+'>'+l+'</option>').join('')+'</select>'+
 '<label>When can you usually play?</label><div class="opt">'+AV.map(([v,l])=>'<label><input type="checkbox" name="av" value="'+v+'"'+((m.availability||[]).includes(v)?' checked':'')+'>'+l+'</label>').join('')+'</div>'+
 '<label>What are you after?</label><select id="it"><option value="">Choose…</option>'+[['casual','Casual games'],['regular','Regular games'],['competitive','Competitive']].map(([v,l])=>'<option value="'+v+'"'+(m.intent==v?' selected':'')+'>'+l+'</option>').join('')+'</select>'+
-(EDIT?'':'<label class="ck"><input type="checkbox" id="o18"><span>I\'m 18 or over</span></label>')+
+
 '<label class="ck"><input type="checkbox" id="wa"'+(m.whatsapp_ok?' checked':'')+'><span>You can message me on WhatsApp about the Padel Pyramid</span></label>'+
 (EDIT?'<button class="bt o" id="sv">Save</button><a class="bt" href="../me/">Back</a>':'<h2>Do you have a partner?</h2><div class="two"><button class="bt o" id="hv">I have a partner</button><button class="bt y" id="nd">I need a partner</button></div>')+
 '<p class="sm mu" style="margin-top:14px">We only use your details to run the Pyramid at Just Play Padel and to message you about it.</p>';
 const nl=document.getElementById('nl'),lv=document.getElementById('lv');nl.onchange=()=>{lv.disabled=nl.checked;if(nl.checked)lv.value=''};if(nl.checked)lv.disabled=true;
 const go=async(looking,next)=>{const v=id=>document.getElementById(id);const gn=(document.querySelector('input[name=gn]:checked')||{}).value;
-if(!EDIT&&!v('o18').checked)return form('Please confirm you are 18 or over.');
-const lvl=v('nl').checked||v('lv').value===''?null:parseFloat(v('lv').value);if(lvl!=null&&(isNaN(lvl)||lvl<0||lvl>7))return form('Level should be between 0 and 7.');
-try{ME=await rpc('pp_register',{p_name:v('nm').value,p_level:lvl,p_age:v('ag').value||null,p_gender:gn||null,p_side:v('sd').value||null,p_avail:[...document.querySelectorAll('input[name=av]:checked')].map(x=>x.value),p_intent:v('it').value||null,p_looking:looking,p_wa:v('wa').checked});next()}catch(x){form(x.message)}};
+const dob=getDob();if(dob.err)return warn(dob.err);
+const lvl=v('nl').checked||v('lv').value===''?null:parseFloat(v('lv').value);if(lvl!=null&&(isNaN(lvl)||lvl<0||lvl>7))return warn('Level should be between 0 and 7.');
+try{ME=await rpc('pp_register',{p_name:v('nm').value,p_level:lvl,p_dob:dob.v,p_gender:gn||null,p_side:v('sd').value||null,p_avail:[...document.querySelectorAll('input[name=av]:checked')].map(x=>x.value),p_intent:v('it').value||null,p_looking:looking,p_wa:v('wa').checked});next()}catch(x){warn(x.message)}};
 if(EDIT)document.getElementById('sv').onclick=()=>go(!!(ME&&ME.looking),()=>location.href='../me/');
 else{document.getElementById('hv').onclick=()=>go(false,partner);document.getElementById('nd').onclick=()=>go(true,()=>done('You\'re on the partner board.','Other players looking for a partner can now see you and ask to team up. You can also browse the board and team up with someone yourself.'))}}
 function partner(note){A.innerHTML='<h1>Who\'s your partner?</h1><p class="mu">Enter their mobile number. Then ask them to open this site and log in with that number, set up their own profile and confirm. Once they do, your pair joins the waiting list. We don\'t text them for you yet.</p>'+(note?'<div class="err">'+E(note)+'</div>':'')+'<label>Partner\'s mobile</label><input type="tel" id="pm" placeholder="07..." autocomplete="off"><br><button class="bt o" id="sn">Send the invite</button><button class="bt" id="sk">Skip for now</button>';
