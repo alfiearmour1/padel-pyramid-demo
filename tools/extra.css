@@ -1,0 +1,13 @@
+/* ---- real app additions (tools/extra.css) ---- */
+body.nonav nav{display:none}body.nonav #app{padding-bottom:48px}
+.sp{display:block;height:32px;border:2px dashed var(--mu);border-radius:7px;box-sizing:border-box;opacity:.55}.sp.in{background:var(--b);border:2px solid var(--b);opacity:1}
+.fill .pw{display:flex;gap:6px;justify-content:center}.fill{background:var(--c);border:1px solid var(--ln);border-radius:4px;padding:18px 8px 12px}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 4px}.lh>div{display:flex;align-items:center;gap:10px}.lh b{display:block;font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.1}.lh span{font-size:13px;font-weight:600;color:var(--b)}:root[data-theme=dark] .lh span{color:#9DB8E8}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lh span{color:#9DB8E8}}
+.lp h1{font-weight:700;font-size:clamp(38px,11.5vw,52px);line-height:1;letter-spacing:-.04em;margin:0;max-width:9ch;color:#fff}.lp .hero{margin-top:12px;padding:30px 16px 30px}.lp .hero p{font-weight:500;font-size:16px;color:#ffffffdd;margin:14px 0 20px;max-width:62%}.lp .hero .bt{position:relative}.lp .mo{bottom:-10px}
+.lp .cst{margin:16px 0 0}.lp .cst>div{cursor:default}.t.sm2{cursor:default}
+.lp .qs p{font-size:15px}.er{background:#FFE8DD;color:#0E1B36;border:1.5px solid var(--o);border-radius:4px;padding:10px 12px;margin:12px 0;font-weight:500}
+.ld{padding:36vh 0;text-align:center;color:var(--mu);font-weight:600}a.lnk{display:inline-block}
+.fm label.fl{display:block;margin-top:14px;font-weight:600}.fm .hint{margin:-4px 0 0;font-size:13px}.fm #db{font-size:20px;letter-spacing:.04em}#dbs{min-height:20px;font-weight:600;font-size:14px;margin:-4px 0 4px}#dbs.bad{color:#D0401A}.fm .acts .bt,.fm .wide{width:100%}
+.big1{font-size:28px!important;letter-spacing:.3em;text-align:center;font-weight:700}
+:root{color-scheme:light}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}:root[data-theme=dark]{color-scheme:dark}
+.hero:has(.wt):not(:has(.hs)):not(:has(.qb)){min-height:206px}.hero:has(.wt):not(:has(.hs)):not(:has(.qb)) .wt p{max-width:56%}
