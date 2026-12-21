@@ -8,7 +8,7 @@ window.ppLobby={
 days(h){return h.opens_by?new Date(h.opens_by).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''},
 left(h){return Math.max(0,h.target-h.waiting)},
 line(h){if(h.launched===undefined)return'';const w=h.waiting,l=this.left(h),p=n=>n+(n==1?' pair':' pairs');
-if(!h.launched)return l?w+' of '+h.target+' pairs in. '+l+' to go.':'All '+w+' pairs are in. Launch is coming.';
+if(!h.launched)return l?w+' of '+h.target+' pairs in. '+l+' more '+(l==1?'pair':'pairs')+' needed to launch.':'All '+w+' pairs are in. Launch is coming.';
 return w?p(w)+' waiting for tier '+h.next_tier+'. It opens when '+h.next_tier+' pairs are waiting, or on '+this.days(h)+'.':''},
 // empty spots fill up from the bottom row; nobody has a place until the draw
 tiles(h){let t=0,n=0;const goal=Math.max(h.target,h.waiting);while(n<goal)n+=++t;const rows=[];let k=h.waiting;for(let r=t;r>0;r--){const size=r==t?r-(n-goal):r,f=Math.min(size,k);k-=f;rows.unshift([r,size,f])}

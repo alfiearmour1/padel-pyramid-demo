@@ -5,7 +5,7 @@
 .pt.up{background:#fff;color:var(--ink);border:2px solid var(--blue);cursor:pointer}.pt.up.sel{background:var(--yellow);border-color:var(--ink)}
 .lg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:8px 0 16px}.lg span{display:flex;align-items:center;gap:6px}.k{display:inline-block;width:14px;height:14px;border-radius:4px}.k.me{background:var(--orange);border:1px solid var(--ink)}.k.up{background:#fff;border:2px solid var(--blue)}
 .card .ttl,.act .ttl{font:700 20px/26px "Space Grotesk";margin:0 0 6px}.ttl2{font:700 18px "Space Grotesk"}select{width:100%;font:400 16px "Space Grotesk";padding:13px;border:1px solid var(--ink);background:#fff;border-radius:0}</style></head><body><main><div id="a">Loading…</div></main>
-<script src="../config.js?v=4"></script><script src="../auth.js?v=5"></script><script src="../pyr.js?v=2"></script><script>
+<script src="../config.js?v=4"></script><script src="../auth.js?v=5"></script><script src="../pyr.js?v=3"></script><script>
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const A=document.getElementById('a');let S={};
 const rpc=(f,b)=>PP.api('/rest/v1/rpc/'+f,{method:'POST',body:b||{},prefer:'return=representation'});
