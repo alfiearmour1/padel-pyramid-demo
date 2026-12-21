@@ -64,6 +64,7 @@ r("function mv(){if(ui.set)return sv();const m=me()","function mv(){if(ui.set)re
 r("In the live app you each sign in with your own mobile number and land on the same pair. Either of you can accept, play and send results, and the other gets a message each time. Tap Be ${esc(fn(m[o]))} at the top to see their side.","You each log in with your own mobile number and land on the same pair. Either of you can accept, play and send results.")
 r("<h3>Your WhatsApp alerts</h3>","${detailsC()}<h3>Your WhatsApp alerts</h3>")
 r("<p class=mu>${esc(fn(m[o]))} sets their own.</p><h3>Sharing your number</h3>","<p class=mu>${esc(fn(m[o]))} sets their own. We will start sending these soon.</p><h3>Sharing your number</h3>")
+r("${t('s','Let pairs in a challenge with me message my mobile on WhatsApp')}<p class=mu style=\"margin:0\">Only the pair you have an accepted match with sees the button, and never your number on screen. Turn it off any time. ${esc(fn(m[o]))} sets their own.</p>","<p style=\"margin:0\">Once a match is accepted, that pair can message you on WhatsApp to sort the details, and you can message them. Nobody else can see your number.</p>")
 r("${bt('wd',m.id,m.wd?'Withdrawal requested':'Request to withdraw','g')}${bt('nav','join','Register another pair','g')}","${bt('wd',m.id,m.wd?'Withdrawal requested':'Request to withdraw','g')}${bt('out','','Log out','g')}")
 cut("function joinPair()","function sheet()","")
 r("${p.id!=m.id?bt('as',p.id,'Play as this pair (demo)','g'):''}","")
