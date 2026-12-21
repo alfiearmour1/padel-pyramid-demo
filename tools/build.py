@@ -65,14 +65,19 @@ r("In the live app you each sign in with your own mobile number and land on the 
 r("<h3>Your WhatsApp alerts</h3>","${detailsC()}<h3>Your WhatsApp alerts</h3>")
 r("<p class=mu>${esc(fn(m[o]))} sets their own.</p><h3>Sharing your number</h3>","<p class=mu>${esc(fn(m[o]))} sets their own. We will start sending these soon.</p><h3>Sharing your number</h3>")
 r("${t('s','Let pairs in a challenge with me message my mobile on WhatsApp')}<p class=mu style=\"margin:0\">Only the pair you have an accepted match with sees the button, and never your number on screen. Turn it off any time. ${esc(fn(m[o]))} sets their own.</p>","<p style=\"margin:0\">Once a match is accepted, that pair can message you on WhatsApp to sort the details, and you can message them. No other pair can see your number.</p>")
-r("${bt('wd',m.id,m.wd?'Withdrawal requested':'Request to withdraw','g')}${bt('nav','join','Register another pair','g')}","${bt('wd',m.id,m.wd?'Withdrawal requested':'Request to withdraw','g')}${bt('out','','Log out','g')}")
+r("<h3>Club TV</h3><div class=card><label class=ck><input type=checkbox data-tv=1 ${m.tv[k]?'checked':''}>Show our photo on the club TV if we are champions</label><p class=mu id=tvs style=\"margin:0\">${esc(tvs(m))}</p></div>","")
+r("One square photo for your pair. Other players see it on your profile and challenges. Either of you can remove it.","One square photo for your pair. Other players see it, and it shows on the club TV when you are at the top. Only add one you are both happy with. Either of you can remove it.")
+r("ch('fg','F','Women')}${ch('fg','M','Men')","ch('fg','F','Female')}${ch('fg','M','Male')")
+r("<h3>Enquire to join</h3><div class=card>","<h3>Enquire to join</h3><div class=card><p style=\"margin:0 0 10px\">We only use this to message you about the leagues. <a href=\"privacy/\" target=_blank style=\"color:inherit\">Privacy policy</a></p>")
+r("${bt('wd',m.id,m.wd?'Withdrawal requested':'Request to withdraw','g')}${bt('nav','join','Register another pair','g')}","${bt('wd',m.id,m.wd?'Withdrawal requested':'Request to withdraw','g')}")
 cut("function joinPair()","function sheet()","")
 r("${p.id!=m.id?bt('as',p.id,'Play as this pair (demo)','g'):''}","")
 cut("if(s.t=='sw')return","if(s.t=='res')")
 r("function adm(){","const adm=()=>'';function _adm(){") ; cut("function _adm(){","function tv(){")
+r("'Request to withdraw','g')}</div>`}","'Request to withdraw','g')}</div>${accC()}`}")
 # ---- frame ----
-r("home,pyr,ch:chv,feed:fv,me:mv,join,admin:adm,find:fnd}","home,pyr:()=>(S.meP?'':back('land'))+pyr(),ch:chv,feed:fv,me:mv,find:()=>S.solo?fnd():home(),land:landV,join:joinV,login:loginV,det:detV,inv:invV,err:errV,load:()=>'<div class=ld>Loading…</div>'}")
-i=s.index("$('#app').innerHTML=(ui.v=='admin'");j=s.index("+vs[ui.v]()+'';",i);s=s[:i]+"document.body.classList.toggle('nonav',!S.meP||['login','det','err','load'].includes(ui.v));$('#app').innerHTML=vs[ui.v]();"+s[j+len("+vs[ui.v]()+'';"):]
+r("home,pyr,ch:chv,feed:fv,me:mv,join,admin:adm,find:fnd}","home,pyr:()=>(S.meP?'':back('land'))+pyr(),ch:chv,feed:fv,me:mv,find:()=>S.solo?fnd():home(),land:landV,agr:agrV,join:joinV,login:loginV,det:detV,inv:invV,err:errV,load:()=>'<div class=ld>Loading…</div>'}")
+i=s.index("$('#app').innerHTML=(ui.v=='admin'");j=s.index("+vs[ui.v]()+'';",i);s=s[:i]+"document.body.classList.toggle('nonav',!S.meP||['login','det','err','load','agr'].includes(ui.v));$('#app').innerHTML=vs[ui.v]();"+s[j+len("+vs[ui.v]()+'';"):]
 r("document.addEventListener('click',e=>{if(e.target.id=='sh'){return closeSheet()}const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,i=el.dataset.i,","document.addEventListener('click',e=>{if(e.target.id=='sh'){return closeSheet()}const el=e.target.closest('[data-a]');if(!el)return;if(REAL[el.dataset.a]){if(!el.disabled)REAL[el.dataset.a](el.dataset.i,el);return}const a=el.dataset.a,i=el.dataset.i,")
 r("if(ui.v=='display'){$('#app').innerHTML=tv();$('#sh').className='';return}","if(ui.v=='display'){$('#app').innerHTML=tv();$('#sh').className='';return}if(!S.meP&&['home','ch','feed','me','find'].includes(ui.v))ui.v='land';")
 # drop demo-only handlers: everything that changes data goes through REAL in real.js
