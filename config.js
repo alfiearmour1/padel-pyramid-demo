@@ -3,3 +3,5 @@ PP.api=async(path,o={})=>{const t=o.token||PP.token;const r=await fetch(PP.url+p
 PP.club_=async()=>{if(PP.cid)return PP.cid;const c=await PP.api("/rest/v1/clubs?slug=eq."+PP.club+"&select=id");if(!c.length)throw new Error("Club not found");return PP.cid=c[0].id};
 PP.terms='2026-12-22';   // change this date when the terms change: everyone is asked to agree again
 PP.email='';            // contact address shown on the terms and privacy pages
+PP.video='';            // launch video on the front page, e.g. 'launch.mp4'. Empty shows the moving pyramid only
+PP.open=false;          // true once players can make accounts: adds a Log in link to the front page

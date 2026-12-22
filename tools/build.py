@@ -15,7 +15,7 @@ def cut(b,e,n=''):
 # ---- data comes from real.js, not made-up pairs ----
 cut("const NM=","const at=")
 cut("function bkgen(t)","const free=")
-cut("const BD=t=>","const $=s=>document","let S={p:[],ch:[],off:0,me:'',pl:'a',bk:[],cfg:{logo:'app/jpp-logo-c3.png',auto:24,resp:72,play:14,cool:7,refLimit:3,forfeit:1,inactive:45,dur:90},f:[],n:[],aud:[],bd:[],bx:[],rq:[],og:[],ev:[],lq:[],solo:null,hub:{}};\nconst PT='https://playtomic.com/tenant/24c1162b-732f-423b-a6bb-070763964436?utm_campaign=share&utm_source=app_ios',NOP={id:'',a:'',b:'',rank:0,w:0,l:0,s:0,best:99,j:0,h:[],ph:[],st:'none',away:0,ref:0,pf:{a:{},b:{}},tv:{},lg:[],img:'',mob:{}};\nlet ui={v:'home',sh:null,mode:'map',q:'',at:'ov'};\n")
+cut("const BD=t=>","const $=s=>document","let S={p:[],ch:[],off:0,me:'',pl:'a',bk:[],cfg:{logo:'../app/jpp-logo-c3.png',auto:24,resp:72,play:14,cool:7,refLimit:3,forfeit:1,inactive:45,dur:90},f:[],n:[],aud:[],bd:[],bx:[],rq:[],og:[],ev:[],lq:[],solo:null,hub:{}};\nconst PT='https://playtomic.com/tenant/24c1162b-732f-423b-a6bb-070763964436?utm_campaign=share&utm_source=app_ios',NOP={id:'',a:'',b:'',rank:0,w:0,l:0,s:0,best:99,j:0,h:[],ph:[],st:'none',away:0,ref:0,pf:{a:{},b:{}},tv:{},lg:[],img:'',mob:{}};\nlet ui={v:'home',sh:null,mode:'map',q:'',at:'ov'};\n")
 r("me=()=>P(S.me)","me=()=>P(S.me)||NOP")
 cut("const save=()=>{","function toast(m)","const save=()=>{},feed=()=>{},aud=()=>{};\n")
 cut("function notify(","function pick(f)","const notify=()=>{},tell=()=>{};\n")
@@ -69,7 +69,7 @@ r("${t('s','Let pairs in a challenge with me message my mobile on WhatsApp')}<p 
 r("<h3>Club TV</h3><div class=card><label class=ck><input type=checkbox data-tv=1 ${m.tv[k]?'checked':''}>Show our photo on the club TV if we are champions</label><p class=mu id=tvs style=\"margin:0\">${esc(tvs(m))}</p></div>","")
 r("One square photo for your pair. Other players see it on your profile and challenges. Either of you can remove it.","One square photo for your pair. Other players see it, and it shows on the club TV when you are at the top. Only add one you are both happy with. Either of you can remove it.")
 r("ch('fg','F','Women')}${ch('fg','M','Men')","ch('fg','F','Female')}${ch('fg','M','Male')")
-r("<h3>Enquire to join</h3><div class=card>","<h3>Enquire to join</h3><div class=card><p style=\"margin:0 0 10px\">We only use this to message you about the leagues. <a href=\"privacy/\" target=_blank style=\"color:inherit\">Privacy policy</a></p>")
+r("<h3>Enquire to join</h3><div class=card>","<h3>Enquire to join</h3><div class=card><p style=\"margin:0 0 10px\">We only use this to message you about the leagues. <a href=\"../privacy/\" target=_blank style=\"color:inherit\">Privacy policy</a></p>")
 r("${bt('wd',m.id,m.wd?'Withdrawal requested':'Request to withdraw','g')}${bt('nav','join','Register another pair','g')}","${bt('wd',m.id,m.wd?'Withdrawal requested':'Request to withdraw','g')}")
 cut("function joinPair()","function sheet()","")
 r("${p.id!=m.id?bt('as',p.id,'Play as this pair (demo)','g'):''}","")
