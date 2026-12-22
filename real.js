@@ -46,7 +46,8 @@ const calm=()=>!ui.sh&&!busyNow&&!closing&&!MP.fs&&!(document.activeElement&&/IN
 setInterval(()=>{if(!document.hidden&&loadedAt&&Date.now()-loadedAt>45e3&&calm())pull(1)},15e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loadedAt&&Date.now()-loadedAt>8e3&&calm())pull(1)});addEventListener('pageshow',e=>{if(e.persisted&&loadedAt)pull(1)});
 // run something on the server, then show how things really stand
-async function doit(f,ok,el,then){if(busyNow)return;busyNow=1;if(el)el.disabled=true;try{if(!await PPAuth.refresh())return relog();await f();ui.sh=null;ui.sel=null;if(then)then();await pull();render();if(ok)toast(ok);return true}catch(x){if(x.status==401)return relog();if(el&&el.isConnected)el.disabled=false;toast(x.name=='TimeoutError'?'That took too long. Try again':x.message);if(x.status&&x.status<500&&!ui.sh)try{await pull();render()}catch(e){}}finally{busyNow=0}}
+const oops=x=>x.name=='TimeoutError'?'That took too long. Try again':/schema cache|could not find the/i.test(x.message)?'This part is not switched on yet. Please try again later':/failed to fetch|load failed|networkerror/i.test(x.message)?'No connection. Try again':x.message;
+async function doit(f,ok,el,then){if(busyNow)return;busyNow=1;if(el)el.disabled=true;try{if(!await PPAuth.refresh())return relog();await f();ui.sh=null;ui.sel=null;if(then)then();await pull();render();if(ok)toast(ok);return true}catch(x){if(x.status==401)return relog();if(el&&el.isConnected)el.disabled=false;toast(oops(x));if(x.status&&x.status<500&&!ui.sh)try{await pull();render()}catch(e){}}finally{busyNow=0}}
 function relog(){PPAuth.logout();S.meP=null;ui.sh=null;ui.lg={step:1,err:'Please log in again.'};ui.v='login';render()}
 const val=i=>{const x=$('#'+i);return x?String(x.value).trim():''},goV=(v,x)=>{Object.assign(ui,{sh:null,set:false},x);ui.v=v;scrollTo(0,0);render()};
 const after=()=>{ui.v=S.meP?'home':'det';scrollTo(0,0);render()};
@@ -64,7 +65,7 @@ edit:async()=>{ui.dob='';try{await PPAuth.refresh();const r=(await PP.api('/rest
 invgo:(i,el)=>{const m=val('pm');if(PPAuth.nm(m).length<11)return toast('Enter their full mobile number');doit(()=>rpc('pp_invite',{partner_mobile:m}),'Invite saved. Send them the link',el,()=>{ui.inv=1})},
 agree:(i,el)=>{if(!$('#dwa').checked){$('#dw').innerHTML='<div class=er>Tick the box to carry on.</div>';return}doit(()=>rpc('pp_agree',{v:PP.terms}),'Thank you',el,()=>{ui.v='home';scrollTo(0,0)})},
 del:()=>{ui.sh={t:'sure',h:'Delete your account?',p:`This permanently deletes your name, mobile number, date of birth and log-in. It cannot be undone.${S.solo?'':' It also ends your pair, so '+E(fn(me()[po()]))+' will need a new partner.'}`,a:'delgo',i:'',b:'Yes, delete my account'};render()},
-delgo:async(i,el)=>{el.disabled=true;try{await PPAuth.refresh();await rpc('pp_delete_me');REAL.out();toast('Your account has been deleted')}catch(x){el.disabled=false;toast(x.message)}},
+delgo:async(i,el)=>{el.disabled=true;try{await PPAuth.refresh();await rpc('pp_delete_me');REAL.out();toast('Your account has been deleted')}catch(x){el.disabled=false;toast(oops(x))}},
 out:()=>{PPAuth.logout();S.meP=null;S.solo=null;S.signed=false;S.me='';sig='';goV('land');pull(1)},retry:()=>start(),
 nav:i=>{if(i=='join')i='find';ui.jm=undefined;ui.q='';if(location.hash=='#display')history.replaceState(null,'','#home');goV(i)},
 tu:(i,el)=>doit(()=>rpc('pp_teamup',{target:i}),'Request sent to '+FN(S.bd.find(x=>x.id==i).n),el),cxr:(i,el)=>doit(()=>rpc('pp_cancel_request',{rid:i}),'Request cancelled',el),rdc:(i,el)=>doit(()=>rpc('pp_request_respond',{rid:i,accept:false}),'Request declined',el),

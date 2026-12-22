@@ -22,6 +22,7 @@ cut("function notify(","function pick(f)","const notify=()=>{},tell=()=>{};\n")
 cut("function apply(c,win,sc)","function pl(p,x=''","const sweep=()=>{};\n")
 r("el.dataset.x=1;sweep();render()","el.dataset.x=1;pull(1)")
 r("if(m.st!='active')return'Your pair is not active'","if(m.st!='active')return S.solo?'Find a partner first':m.st=='pending'?'You can challenge once you are on the pyramid':'Join to challenge pairs'")
+r("e.style.display='none',2400)","e.style.display='none',Math.max(2600,m.length*75))")
 # ---- waiting list ----
 cut("const WQ=()=>","const DL=14","const WQ=()=>{const m=me(),n=S.hub.waiting||0,j=S.hub.opens_by?+new Date(S.hub.opens_by)-14*D:now();return Array.from({length:n},(_,i)=>({id:i==n-1&&m.st=='pending'?m.id:'w'+i,j}))};\nconst rowInfo=()=>({t:S.hub.next_tier||1,need:S.hub.next_tier||1,isNew:true});\n")
 cut("function openRows(","const MO=()=>","")
