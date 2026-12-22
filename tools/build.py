@@ -63,8 +63,8 @@ r("`Free times come from the Playtomic bookings, last synced ${fmt(S.bkAsof)}.`"
 r("'Free times shown here are sample data.'","'Free times could not be loaded, so check Playtomic.'")
 r("function mv(){if(ui.set)return sv();const m=me()","function mv(){if(ui.set)return sv();if(S.solo)return soloMe();const m=me()")
 r("In the live app you each sign in with your own mobile number and land on the same pair. Either of you can accept, play and send results, and the other gets a message each time. Tap Be ${esc(fn(m[o]))} at the top to see their side.","You each log in with your own mobile number and land on the same pair. Either of you can accept, play and send results.")
-r("<h3>Your WhatsApp alerts</h3>","${detailsC()}<h3>Your WhatsApp alerts</h3>")
-r("<p class=mu>${esc(fn(m[o]))} sets their own.</p><h3>Sharing your number</h3>","<p class=mu>${esc(fn(m[o]))} sets their own. We will start sending these soon.</p><h3>Sharing your number</h3>")
+r("<h3>Your WhatsApp alerts</h3>","${detailsC()}${window.pnS?pnS():''}<h3>What we tell you about</h3>")
+r("<p class=mu>${esc(fn(m[o]))} sets their own.</p><h3>Sharing your number</h3>","<p class=mu>${esc(fn(m[o]))} sets their own.</p><h3>Sharing your number</h3>")
 r("${t('s','Let pairs in a challenge with me message my mobile on WhatsApp')}<p class=mu style=\"margin:0\">Only the pair you have an accepted match with sees the button, and never your number on screen. Turn it off any time. ${esc(fn(m[o]))} sets their own.</p>","<p style=\"margin:0\">Once a match is accepted, that pair can message you on WhatsApp to sort the details, and you can message them. No other pair can see your number.</p>")
 r("<h3>Club TV</h3><div class=card><label class=ck><input type=checkbox data-tv=1 ${m.tv[k]?'checked':''}>Show our photo on the club TV if we are champions</label><p class=mu id=tvs style=\"margin:0\">${esc(tvs(m))}</p></div>","")
 r("One square photo for your pair. Other players see it on your profile and challenges. Either of you can remove it.","One square photo for your pair. Other players see it, and it shows on the club TV when you are at the top. Only add one you are both happy with. Either of you can remove it.")
@@ -91,6 +91,7 @@ r("ui.sh={t:'prop',i,d:0,pk:[]}","ui.sh={t:'prop',i,d:SLOTS(0).length?0:1,pk:[]}
 i=s.index("document.addEventListener('change'");j=s.index("/* ---------- Pyramid map",i);s=s[:i]+s[j:]
 cut("addEventListener('hashchange'","\x00") if False else None
 i=s.index("addEventListener('hashchange'");s=s[:i]
+r("<h3>Add to your iPhone</h3><p class=mu>Open this page in Safari, tap Share, then Add to Home Screen.</p>","<h3>Add to your home screen</h3><p class=mu>iPhone: open this page in Safari, tap Share, then Add to Home Screen. Android: open it in Chrome, tap the three dots, then Add to Home screen.</p>")
 s="// Built by tools/build.py from the demo (app/index.html). Do not edit by hand.\n"+s
 open(R+'/core.js','w').write(s);print('core.js',len(s))
 css=re.search(r'<style[^>]*>(.*?)</style>',a,re.S).group(1);css=re.sub(r"@font-face\{.*?\}",'',css,flags=re.S).strip()
