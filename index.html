@@ -32,7 +32,7 @@ footer{color:var(--mu);font-size:14px;padding:44px 0 calc(env(safe-area-inset-bo
 <div id="er" role="alert"></div><button class="bt o" id="sb">Count me in</button><p class="mu sm">Free, for over 18s. By signing up you confirm you’re 18 or over. We’ll only message you about the Padel Pyramid. <a href="privacy/">Privacy policy</a></p></form>
 <div class="done" id="dn" hidden tabindex="-1"><h2>You’re in.</h2><p id="dt"></p><button class="bt" id="sh">Send it to another pair</button><button class="lk" id="ag">Sign up someone else</button></div></section></div>
 <footer><p>Just Play Padel, Box Tree Farm, Wennington, Lancashire LA2 8PA</p><p><a href="https://www.justplaypadel.co.uk">justplaypadel.co.uk</a> · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a></p></footer></main>
-<script src="config.js?v=6"></script><script>
+<script src="config.js?v=7"></script><script>
 const $=i=>document.getElementById(i),RP=(f,b)=>PP.api('/rest/v1/rpc/'+f,{method:'POST',body:b}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // one square plays its way up, swapping with a square in the row above each time
 {const P=$('py'),pos=[],W=13.5,G=17.3;for(let r=0;r<6;r++)for(let c=0;c<=r;c++)pos.push([50-W/2+(c-r/2)*G,r*(84/5)]);const el=pos.map((p,i)=>{const e=document.createElement('i');e.style.left=p[0]+'%';e.style.top=p[1]+'%';if(!i)e.className='a';P.append(e);return e}),row=i=>Math.floor((Math.sqrt(8*i+1)-1)/2);let me=17;const at=(e,i)=>{e.style.left=pos[i][0]+'%';e.style.top=pos[i][1]+'%'};el[me].className='me';
