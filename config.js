@@ -4,4 +4,4 @@ PP.club_=async()=>{if(PP.cid)return PP.cid;const c=await PP.api("/rest/v1/clubs?
 PP.terms='2026-12-23';   // must be a plain date (YYYY-MM-DD), the database refuses anything else. Change it when the terms change: everyone is asked to agree again
 PP.email='info@padelpyramid.co.uk';            // contact address shown on the terms and privacy pages
 PP.video='';            // launch video on the front page, e.g. 'launch.mp4'. Empty shows the moving pyramid only
-PP.open=false;          // true once players can make accounts: adds a Log in link to the front page
+PP.open=true;           // players can make accounts: the front page form leads straight into it, and there is a Log in link. false = names only, accounts later
