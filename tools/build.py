@@ -102,6 +102,7 @@ r("'Going away? Pause challenges for 14 days.'","'Going away? Pause for 14 days.
 r("if(o.away)return'Away until '+dt(o.away);","if(o.away)return'Away until '+dt(o.away);if(m.away)return'You are paused. Come back in Settings first';{const x=S.ch.find(c=>c.a==m.id&&c.d==o.id&&['declined','expired'].includes(c.st)&&now()-c.end<7*D);if(x)return'You can try them again on '+dt(x.end+7*D)}")
 r("<h3>Pyramid rules</h3><div class=rl>","<h3>Pyramid rules</h3><div class=acts style=\"margin:0 0 12px\">${bt('book','','Open the rulebook','y')}</div><div class=rl>")
 r("auto:24","auto:48")
+s=s.replace('Swipe for more',"'+(matchMedia('(hover:hover) and (pointer:fine)').matches?'Drag':'Swipe')+' for more")
 
 s="// Built by tools/build.py from the demo (app/index.html). Do not edit by hand.\n"+s
 open(R+'/core.js','w').write(s);print('core.js',len(s))

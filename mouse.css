@@ -1,0 +1,12 @@
+/* For people on a computer: a hand on everything clickable, and a small reaction when the mouse is over it. Phones ignore the hover part. */
+button:not(:disabled),a[href],summary,select,[data-a]:not(:disabled),label:has(input[type=checkbox]),label:has(input[type=radio]),input[type=checkbox],input[type=radio]{cursor:pointer}
+button:disabled{cursor:not-allowed}
+@media(hover:hover) and (pointer:fine){
+.bt:not(:disabled):hover,.hw .nx:hover,.bk .bk-bct button:not(:disabled):hover,.dw .ft button:hover,.bgm button:hover,.qp button:hover,.seg label:hover span,.xb:hover,.cog:hover,.hq:hover,.mz button:hover,.mm:hover,.chp>button:hover,.sg button:hover,.seg2 .sg:not(.on):hover,.tp:hover,.t:not(.sm2):hover,.mt:hover,.pr:hover{box-shadow:inset 0 0 0 100vmax color-mix(in srgb,currentColor 10%,transparent)}
+.pl[data-a]:hover,.cst>div[data-a]:hover,.card[data-a]:hover{background-color:color-mix(in srgb,currentColor 6%,var(--c,transparent))}
+nav button:not(.on):hover{color:#fff}nav button:hover .ni{transform:translateY(-2px)}nav button .ni{transition:transform .15s}
+a[href]:hover,.lnk:hover,.lk:hover,.rb:hover{text-decoration-thickness:2px}
+input:not([type=checkbox]):not([type=radio]):hover,select:hover{border-color:#1B57B6}
+}
+html.drg,html.drg *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+@media(prefers-reduced-motion:reduce){nav button:hover .ni{transform:none}}
