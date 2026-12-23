@@ -71,6 +71,4 @@ let wl=null;const awake=()=>{if(navigator.wakeLock&&!wl&&!document.hidden)naviga
 // hide the mouse on the TV once it has been still for 3 seconds. Any movement, or leaving this screen, brings it back
 let mt=0;const still=()=>{document.body.classList.remove('tv-in');clearTimeout(mt);if(ui.v=='display')mt=setTimeout(()=>{if(ui.v=='display'&&$('#tvpn'))document.body.classList.add('tv-in')},3e3)};addEventListener('mousemove',still,{passive:true});
 let was='';const _r=render;render=function(){const o=ui.v=='display'?where():{};_r();if(ui.v=='display'&&loadedAt){fresh();slide(o)}if(ui.v!=was){was=ui.v;still()}if(ui.v=='display'&&loadedAt){spot(1);if(KEY){names();awake()}else{const i=$('#tvpw');if(i)i.focus({preventScroll:true})};if(!live().length)count()}else if(wl)wl.release()};setInterval(()=>{if(ui.v=='display'&&loadedAt){if(!live().length)count();names()}},3e4);
-// Settings: only my initial on the club TV
-{const _s=sv;sv=function(){const v=S.meP&&S.meP.prefs&&S.meP.prefs.ns;return _s().replace('<h3>Sharing your number</h3>',`<h3>Your name on the club TV</h3><div class=card><label class=ck><input type=checkbox data-k=ns ${v?'checked':''}>Only show the first letter of my surname</label></div><h3>Sharing your number</h3>`)}}
 })();

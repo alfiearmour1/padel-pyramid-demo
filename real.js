@@ -183,3 +183,6 @@ ui.want=ui.lk?'inv':!S.meP&&u.p?u.p=='1'?'pair':'solo':ui.want;if(ui.lk){ui.v=S.
 start();
 fetch('../app/bookings.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j||!j.b)return;S.bk=j.b.map(x=>({c:x[0],s:x[1],e:x[2],p:x[3]}));S.bkAsof=j.asof;S.bkReal=1;if(loadedAt)render()}).catch(()=>{});
 if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>{if(!/\/(app|play)\/$/.test(x.scope))x.unregister()}));
+
+// no pinch zoom on the app itself (iPhone ignores the page setting). The map handles its own fingers
+addEventListener('gesturestart',e=>e.preventDefault());
