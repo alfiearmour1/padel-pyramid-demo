@@ -69,6 +69,7 @@ const after=()=>{ui.v=S.meP?(S.solo&&ui.lk?'lnk':S.solo&&(ui.want=='pair'||su().
 const QI={"inv": "M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0 M16 19h6 M19 16v6 M6 21v-2a4 4 0 0 1 4 -4h4", "cal": "M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12 M16 3l0 4 M8 3l0 4 M4 11l16 0 M8 15h2v2h-2l0 -2", "how": "M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0 M12 16v.01 M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483", "book": "M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0 M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0 M3 6l0 13 M12 6l0 13 M21 6l0 13", "pyr": "M12 3l10 18H2z"};
 const quick=l=>`<div class=qk style="--n:${l.length}">${l.map(([i,t,a,x])=>{const c=`<svg viewBox="0 0 24 24" width=26 height=26 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="${QI[i]}"/></svg><span>${t}</span>`;return/^http/.test(a)?`<a href="${a}" target=_blank rel=noopener>${c}</a>`:`<button data-a=${a}${x?' data-i='+x:''}>${c}</button>`}).join('')}</div>`;
 const REAL={
+fmr:()=>{ui.fm=!ui.fm;render()},
 // "Know someone who'd love this?": closing it hides it for two weeks
 shx:()=>{try{localStorage.setItem('pp-shr',Date.now())}catch(e){}render()},
 shr:async()=>{const t=SHT();if(navigator.share)try{return await navigator.share({title:'Padel Pyramid',text:t})}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Link copied. Paste it to a friend')}catch(e){open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}},
