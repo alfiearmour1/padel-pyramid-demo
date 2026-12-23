@@ -8,7 +8,7 @@ const L=[
 ['Of Replying','Silence is golden. It is also a refusal.','You have 72 hours to pick a time, suggest your own or say no. You can suggest your own once, and it never counts against you. If none of those suit them, the challenge ends.'],
 ['Of Refusing','The first refusal is understandable. The second is noted. The third is expensive.','Turn down or ignore three challenges in a row and the third challenger takes your place. Play a match and the count goes back to zero.'],
 ['Of Courts','A match without a court is just an argument.','Book your court on Playtomic as normal. You have 14 days to play, or the challenge ends and nothing changes.'],
-['Of Winning','To the victor, the higher square. To the loser, a long drive home.','If the challengers win, you swap places. If they lose, nobody moves.'],
+['Of Winning','To the victor, the higher place. To the loser, a long drive home.','If the challengers win, you swap places. If they lose, nobody moves.'],
 ['Of Scores','The score shall be entered by whoever can remember it.','One pair puts it in. The other has 48 hours to confirm it, then it counts. If it was wrong, you have 7 more days to say so.'],
 ['Of Grudges','Revenge is permitted, but there is a waiting list.','The same two pairs can play again after 7 days. If your challenge to a pair falls through, you wait 7 days before trying them again.'],
 ['Of Holidays','A pair may go on holiday. It may not live there.','You can pause for 14 days, once every 60 days. Nobody can challenge you, and you cannot challenge anyone.'],
