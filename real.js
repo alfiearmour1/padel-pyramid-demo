@@ -53,6 +53,9 @@ const val=i=>{const x=$('#'+i);return x?String(x.value).trim():''},goV=(v,x)=>{O
 const after=()=>{ui.v=S.meP?'home':'det';scrollTo(0,0);render()};
 // ---------- actions ----------
 const REAL={
+// "Know someone who'd love this?": closing it hides it for two weeks
+shx:()=>{try{localStorage.setItem('pp-shr',Date.now())}catch(e){}render()},
+shr:async()=>{const t=SHT();if(navigator.share)try{return await navigator.share({title:'Padel Pyramid',text:t})}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Link copied. Paste it to a friend')}catch(e){open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}},
 how:()=>PPHow.open(S.meP?'Got it':S.signed?'Finish joining':'Join the Pyramid',S.meP?null:()=>REAL.joinv()),
 jm:i=>{if(i=='pair'||i=='solo')ui.want=i;if(!i)return goV(S.meP?'find':'join');if(S.meP)return goV(i=='pair'?'inv':'find');if(S.signed)return goV('det');goV('login',{lg:{step:1}})},
 land:()=>goV('land'),joinv:()=>S.signed?goV('det'):goV('join'),login:()=>goV('login',{lg:{step:1},want:ui.want}),guest:()=>goV('pyr'),
