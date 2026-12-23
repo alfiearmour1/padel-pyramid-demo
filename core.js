@@ -95,7 +95,7 @@ else if(ops.length)next=`<h3>Challenge a pair</h3><div class=cch>${ops.map(o=>`<
 else next=`<div class=card><b>Nothing to challenge right now.</b><p>No pairs are available in Tier ${t-1}. Check back soon.</p></div>`;
 const nw=news(m);
 const latest=nw.length?`<h3>The latest</h3><div class=cch>${nw.map(n=>`<div class="card nw"><span class="gt ${n.k}">${esc(n.g)}</span><p>${esc(n.x)}</p></div>`).join('')}</div>${nw.length>1?'<p class=mu style="font-size:13px;margin:2px 0 0">'+(matchMedia('(hover:hover) and (pointer:fine)').matches?'Drag':'Swipe')+' for more</p>':''}`:'';
-return`${hero}${urgent?next:latest}${urgent?latest:next}${shareC()}<p class=lks>${shOn()?'':'<button class=lnk data-a=shr>Invite a friend</button>'}<a class=lnk href="${PT}" target=_blank rel=noopener>Book a court</a><button class=lnk data-a=nav data-i=pyr>See the pyramid</button></p>`}
+return`${hero}${urgent?next:latest}${urgent?latest:next}${shareC()}${quick([...(shOn()?[]:[['inv','Invite a friend','shr']]),['cal','Book a court',PT],['book','Rulebook','book']])}`}
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('hs')){const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dts i').forEach((d,j)=>d.classList.toggle('on',i==j))}},true);
 
 (()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)');const hold=e=>{const c=e.target.closest&&e.target.closest('.hs,.cch');if(c)c._p=Date.now()+9000};['touchstart','pointerdown','wheel','keydown'].forEach(n=>document.addEventListener(n,hold,{passive:true,capture:true}));

@@ -49,3 +49,4 @@ body.nonav nav{display:none}body.nonav #app{padding-bottom:48px}
 :root{color-scheme:light}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}:root[data-theme=dark]{color-scheme:dark}
 .hero:has(.wt):not(:has(.hs)):not(:has(.qb)){min-height:206px}.hero:has(.wt):not(:has(.hs)):not(:has(.qb)) .wt p{max-width:56%}
 .ck a{color:inherit;text-underline-offset:3px}
+.qk{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin:22px 0 6px}.qk>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:94px;padding:12px 6px;border:0;border-radius:8px;background:#1B57B6;color:#fff;font:600 14px/1.15 'Space Grotesk',sans-serif;text-align:center;text-decoration:none;cursor:pointer}.qk svg{color:#E8F53F}.qk>:focus-visible{outline:3px solid var(--o);outline-offset:2px}
