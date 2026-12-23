@@ -15,7 +15,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,P=[];for(let r=
 const pyr=(me,o={})=>P.map((p,i)=>[...p,i==me?'o':o[i]||'']),mix=(a,me)=>a.map((j,i)=>[...P[j],i==me?'o':'']);
 // each drawing is a list of frames; a frame is where every square sits and its colour (or a line of words)
 const row=i=>Math.floor((Math.sqrt(8*i+1)-1)/2),fill=n=>P.map((p,i)=>[...p,row(i)<3-n?'':i?'w':'y']),two=(a,b,c)=>P.map((p,i)=>i==7?[a,64,'o']:i==4?[b,64,c]:[104,64,'h']);
-const S=[['One pyramid. Every pair.','Each pair gets a square. The best are at the top, and everyone below is trying to take their spot.',[fill(0),fill(1),fill(2),fill(3),fill(3)]],
+const S=[['Best pair at the top','It’s a pyramid of padel pairs, and each pair has a square. Everyone below is trying to climb.',[fill(0),fill(1),fill(2),fill(3),fill(3)]],
 ['Pair up and get a square','Sign up with a partner, or we’ll help you find one. The first places are drawn at random.',[two(62,146,'w'),two(85,123,'o'),two(104,104,'h'),mix([4,8,1,9,0,6,3,2,7,5],7),mix([9,2,6,0,7,1,8,5,3,4],7),mix([0,1,2,3,4,5,6,7,8,9],7),mix([0,1,2,3,4,5,6,7,8,9],7)]],
 ['Challenge the tier above','Pick a pair and offer two or three times. They have 72 hours to reply.',[pyr(7),pyr(7,{3:'y'}),pyr(7,{4:'y'}),pyr(7,{5:'y'}),pyr(7,{4:'y'}),pyr(7,{4:'y'})]],
 ['Book it and play','Book your court on Playtomic as normal. Play within 14 days, then put the score in.',['Thu 18:00<small>Time agreed</small>','Court 1<small>Booked on Playtomic</small>','6–4 6–3<small>Both pairs confirm</small>']],
