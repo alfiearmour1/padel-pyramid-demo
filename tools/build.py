@@ -102,7 +102,7 @@ r("'Going away? Pause challenges for 14 days.'","'Going away? Pause for 14 days.
 r("if(o.away)return'Away until '+dt(o.away);","if(o.away)return'Away until '+dt(o.away);if(m.away)return'You are paused. Come back in Settings first';{const x=S.ch.find(c=>c.a==m.id&&c.d==o.id&&['declined','expired'].includes(c.st)&&now()-c.end<7*D);if(x)return'You can try them again on '+dt(x.end+7*D)}")
 r("<h3>Pyramid rules</h3><div class=rl>","<h3>Pyramid rules</h3><div class=acts style=\"margin:0 0 12px\">${bt('book','','Open the rulebook','y')}</div><div class=rl>")
 r("auto:24","auto:48")
-r("inv:invV,","inv:invV,lnk:lnkV,");r("['login','det','err'","['login','det','lnk','err'")
+r("inv:invV,","inv:invV,lnk:lnkV,");r("ITN={casual:'Casual',regular:'Regular',competitive:'Competitive'}","ITN={casual:'A bit',regular:'Most weeks',competitive:'A lot'}");r("'Plays casually',regular:'Plays regularly',competitive:'Plays competitively'","'Plays a bit',regular:'Plays most weeks',competitive:'Plays a lot'");r("['login','det','err'","['login','det','lnk','err'")
 i=s.index('<p class=lks>${shOn()');j=s.index('</p>',i)+4;s=s[:i]+"${quick([...(shOn()?[]:[['inv','Invite a friend','shr']]),['cal','Book a court',PT],['book','Rulebook','book']])}"+s[j:]
 i=s.index('SHT=()=>');j=s.index('location.href).href',i)+len('location.href).href');s=s[:i]+'SHT=()=>"I\'m playing in the Padel Pyramid at Just Play Padel. It\'s a free ladder for pairs: beat a pair above you and take their place. No partner? They\'ll help you find one. "+new URL(\'../?s=share\',location.href).href'+s[j:]
 s=s.replace('Swipe for more',"'+(matchMedia('(hover:hover) and (pointer:fine)').matches?'Drag':'Swipe')+' for more")
