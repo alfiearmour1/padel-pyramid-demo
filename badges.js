@@ -60,8 +60,8 @@ const old=p=>{try{const v=localStorage.getItem('ppbdg'+p.id);return v&&JSON.pars
 const order=ids=>ids.sort((a,b)=>rankOf(a)-rankOf(b)),rankOf=k=>k=='T1'?1:k=='untouch'?0:k[0]=='T'?6.5+ +k.slice(1)/100:DEF.findIndex(d=>d[0]==k)+2;
 let tvS=null,seenTv=null,pv=/[?&]badges/.test(location.search);
 function check(){if(up||!loadedAt||document.querySelector('.dw'))return;
-if(pv&&!['load','err'].includes(ui.v)){pv=false;const p=me().id?me():live()[0]||{...NOP,id:'x',a:'Your',b:'Pair'};if(ui.v=='display'){q.push([p,['fire']],[p,['T3','rock']]);return next()}return moment(p,['fire'])}
-if(ui.v=='display'){if(tvS==S)return;tvS=S;const l=live(),nw={};l.forEach(p=>nw[p.id]=Object.keys(of(p).at));if(seenTv)l.forEach(p=>{const f=nw[p.id].filter(k=>!(seenTv[p.id]||[]).includes(k));if(f.length)q.push([p,order(f)])});seenTv=nw;return next()}
+if(pv&&!['load','err'].includes(ui.v)&&!document.querySelector('#tvlk')){pv=false;const p=me().id?me():live()[0]||{...NOP,id:'x',a:'Your',b:'Pair'};if(ui.v=='display'){q.push([p,['fire']],[p,['T3','rock']]);return next()}return moment(p,['fire'])}
+if(ui.v=='display'){if(tvS==S||!document.querySelector('#tvpn'))return;tvS=S;const l=live(),nw={};l.forEach(p=>nw[p.id]=Object.keys(of(p).at));if(seenTv)l.forEach(p=>{const f=nw[p.id].filter(k=>!(seenTv[p.id]||[]).includes(k));if(f.length)q.push([p,order(f)])});seenTv=nw;return next()}
 const m=me();if(!m.id||m.st!='active'||!PAGES.includes(ui.v)||ui.sh)return;const a=of(m).at,all=Object.keys(a),o=old(m)||all.filter(k=>Date.now()-a[k]>3*D),f=all.filter(k=>!o.includes(k));if(f.length||o.length!=all.length)keep(m,all);if(f.length)moment(m,order(f))}
 // the club's activity list mentions the rarer ones
 function news(){if(S.bnews)return;S.bnews=1;const W={untouch:'have kept the crown for a month and are Untouchable.',rock:'earned Rock bottom: from the bottom tier to Tier 3.',hold:'earned Not today: three challengers held off.',pay:'earned Payback.'};live().forEach(p=>{const a=of(p).at;for(const k in W)if(a[k])S.f.push({t:a[k]+3,k:'w',x:`${nm(p)} ${W[k]}`})});S.f=S.f.sort((x,y)=>y.t-x.t).slice(0,60)}
