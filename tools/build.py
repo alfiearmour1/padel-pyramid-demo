@@ -92,6 +92,17 @@ i=s.index("document.addEventListener('change'");j=s.index("/* ---------- Pyramid
 cut("addEventListener('hashchange'","\x00") if False else None
 i=s.index("addEventListener('hashchange'");s=s[:i]
 r("<h3>Add to your iPhone</h3><p class=mu>Open this page in Safari, tap Share, then Add to Home Screen.</p>","<h3>Add to your home screen</h3><p class=mu>iPhone: open this page in Safari, tap Share, then Add to Home Screen. Android: open it in Chrome, tap the three dots, then Add to Home screen.</p>")
+# fairer rules (set-up part 11)
+r("if(c.st=='pending'&&(c.sl||[]).length){","if(c.st=='pending'&&(c.sl||[]).length){")
+r("bt('ctr',c.id,'Other times','sm g')+(inc?bt('dec',c.id,'Decline','sm g'):bt('cxl',c.id,'Cancel','sm g'))","(inc?bt('ctr',c.id,'Suggest other times','sm g')+bt('dec',c.id,'Decline','sm g'):bt('cxl',c.id,'None of these work','sm g'))")
+r("else if(c.st=='done')s=`${esc(nm(P(c.win)))} won ${c.sc}${c.ff?' (default)':''} · ${dt(c.end)}`;else s={declined:'Declined',expired:'Expired',cancelled:'Cancelled'}[c.st]","else if(c.st=='done'){s=`${esc(nm(P(c.win)))} won ${c.sc}${c.ff?' (default)':''} · ${dt(c.end)}`+(c.au?c.qn?'. You have told JPP it is not right.':'. Counted without being checked.':'');if(c.au&&!c.qn&&c.r&&c.r.by!=m.id&&(c.a==m.id||c.d==m.id)&&now()-c.end<7*D)b=bt('qst',c.id,\"That's not right\",'sm g')}else s={declined:'Declined',expired:'Ended without a match',cancelled:'Cancelled',void:'Result undone by JPP'}[c.st]")
+r("Pick up to 3 times you could play at JPP.","Pick 2 or 3 times you could play at JPP, on at least two different days.${s.c?' You can do this once, and it never counts against you.':''}")
+r("No times picked yet. Pick up to 3. Tap a picked time to remove it.","No times picked yet. Pick 2 or 3. Tap a picked time to remove it.")
+r("'Going away? Pause challenges for 14 days.'","'Going away? Pause for 14 days. Nobody can challenge you and you cannot challenge them. You can do this once every 60 days.'")
+r("if(o.away)return'Away until '+dt(o.away);","if(o.away)return'Away until '+dt(o.away);if(m.away)return'You are paused. Come back in Settings first';{const x=S.ch.find(c=>c.a==m.id&&c.d==o.id&&['declined','expired'].includes(c.st)&&now()-c.end<7*D);if(x)return'You can try them again on '+dt(x.end+7*D)}")
+r("<h3>Pyramid rules</h3><div class=rl>","<h3>Pyramid rules</h3><div class=acts style=\"margin:0 0 12px\">${bt('book','','Open the rulebook','y')}</div><div class=rl>")
+r("auto:24","auto:48")
+
 s="// Built by tools/build.py from the demo (app/index.html). Do not edit by hand.\n"+s
 open(R+'/core.js','w').write(s);print('core.js',len(s))
 css=re.search(r'<style[^>]*>(.*?)</style>',a,re.S).group(1);css=re.sub(r"@font-face\{.*?\}",'',css,flags=re.S).strip()

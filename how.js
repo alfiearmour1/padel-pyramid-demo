@@ -16,7 +16,7 @@ const pyr=(me,o={})=>P.map((p,i)=>[...p,i==me?'o':o[i]||'']),mix=(a,me)=>a.map((
 // each drawing is a list of frames; a frame is where every square sits and its colour (or a line of words)
 const S=[['Play as a pair','Sign up with a partner. If you need one, we’ll help you find them.',[[[62,64,'o'],[146,64,'w']],[[85,64,'o'],[123,64,'o']],[[85,64,'o'],[123,64,'o']]]],
 ['Get your place','Once enough pairs are in, places are drawn at random. It’s just to get things going.',[P.map((p,i)=>[104,64,i==7?'o':'']),mix([4,8,1,9,0,6,3,2,7,5],7),mix([9,2,6,0,7,1,8,5,3,4],7),mix([0,1,2,3,4,5,6,7,8,9],7),mix([0,1,2,3,4,5,6,7,8,9],7)]],
-['Challenge the tier above','Pick a pair and offer up to three times. They have 72 hours to reply.',[pyr(7),pyr(7,{3:'y'}),pyr(7,{4:'y'}),pyr(7,{5:'y'}),pyr(7,{4:'y'}),pyr(7,{4:'y'})]],
+['Challenge the tier above','Pick a pair and offer two or three times. They have 72 hours to reply.',[pyr(7),pyr(7,{3:'y'}),pyr(7,{4:'y'}),pyr(7,{5:'y'}),pyr(7,{4:'y'}),pyr(7,{4:'y'})]],
 ['Book it and play','Book your court on Playtomic as normal. Play within 14 days, then put the score in.',['Thu 18:00<small>Time agreed</small>','Court 1<small>Booked on Playtomic</small>','6–4 6–3<small>Both pairs confirm</small>']],
 ['Win and swap places','Lose and nothing changes. Have another go.',(()=>{const a=pyr(7,{4:'w'}),b=a.map(x=>[...x]);[b[7][0],b[7][1],b[4][0],b[4][1]]=[a[4][0],a[4][1],a[7][0],a[7][1]];return[a,b,b,b]})()]];
 let D=null,at=0,tm=0,act=null;
