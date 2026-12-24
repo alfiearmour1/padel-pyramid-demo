@@ -3,7 +3,7 @@ window.PPBook=(()=>{
 // [title, what the book says, what it means]
 const L=[
 ['Of Pairs','A pair shall consist of two players. This has been checked.','You enter as a fixed pair, both 18 or over, each with your own account. New partner, new pair, back to the bottom.'],
-['Of the Draw','The first places are drawn by lot. Complaints should be addressed to the lot.','Everyone at launch gets a random spot. After that, new pairs join at the bottom. A new tier opens when it is full, or 14 days after the first pair starts waiting.'],
+['Of the Draw','The first places are drawn by lot. Complaints should be addressed to the lot.','Pairs who play a lot are drawn into the top half, newer pairs into the bottom half. The rest is luck. After that, new pairs join at the bottom. A new tier opens when it is full, or 14 days after the first pair starts waiting.'],
 ['Of Challenges','A pair may look down on anyone. It may only challenge up.','Challenge any pair in the tier directly above, one challenge at a time. Offer two or three times, on at least two different days.'],
 ['Of Replying','Silence is golden. It is also a refusal.','You have 72 hours to pick a time, suggest your own or say no. You can suggest your own once, and it never counts against you. If none of those suit them, the challenge ends.'],
 ['Of Refusing','The first refusal is understandable. The second is noted. The third is expensive.','Turn down or ignore three challenges in a row and the third challenger takes your place. Play a match and the count goes back to zero.'],
