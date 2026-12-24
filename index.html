@@ -51,6 +51,7 @@ $('hb').onclick=()=>{try{localStorage.pphw=1}catch(e){}$('f').hidden?PPHow.open(
 // good to know: six squares. Tap one and it swaps with the one at the top
 {const b=[...$('qp').children],a=[...$('qa').children],slot=[0,1,2,3,4,5],xy=[[1,0],[.5,1],[1.5,1],[0,2],[1,2],[2,2]];const put=()=>{b.forEach((e,i)=>{const[x,y]=xy[slot[i]],u=!slot[i];e.style.transform=`translate(${x*109.236}%,${y*109.236}%)`;e.classList.toggle('up',u);e.setAttribute('aria-pressed',u);a[i].classList.toggle('on',u)})};b.forEach((e,i)=>e.onclick=()=>{const t=slot.indexOf(0);slot[t]=slot[i];slot[i]=0;put()});put()}
 $('rb').onclick=()=>PPBook.open();if(/[?&]rules/.test(location.search))PPBook.open();
+if(/[?&]how\b/.test(location.search))setTimeout(()=>$('hb').click(),0);
 if(PP.open)$('log').hidden=false;
 if(PP.video){const v=document.createElement('video');Object.assign(v,{src:PP.video,controls:true,playsInline:true,preload:'metadata'});$('vid').append(v);$('vid').hidden=false}
 let vis=0;try{vis=+localStorage.pphl||0}catch(e){}
