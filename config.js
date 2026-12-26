@@ -5,3 +5,4 @@ PP.terms='2026-12-23';   // must be a plain date (YYYY-MM-DD), the database refu
 PP.email='info@padelpyramid.co.uk';            // contact address shown on the terms and privacy pages
 PP.video='';            // launch video on the front page, e.g. 'launch.mp4'. Empty shows the moving pyramid only
 PP.open=true;           // players can make accounts: the front page form leads straight into it, and there is a Log in link. false = names only, accounts later
+PP.gate=true;           // phones must add the app to their home screen and turn notifications on before they can use it. false = switch that off

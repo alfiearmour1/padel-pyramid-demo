@@ -7,6 +7,7 @@ def must(s,a,b,n=1):
 s=open('play/index.html').read()
 s=must(s,'<title>Padel Pyramid · Just Play Padel</title>','<title>App demo · Padel Pyramid</title>'+no);s=s.replace('<link rel="manifest" href="manifest.webmanifest">','')
 s=re.sub(r'<script src="\.\./push\.js[^>]*></script>','',s)
+s=re.sub(r'(<script src="\.\./gate\.js)',r'<script>window.PPGATE_DEMO=1</script>\1',s)
 s=re.sub(r'(<script src="\.\./config\.js\?v=\d+"></script>)',r'\1<script src="engine.js?v=1"></script>',s)
 s=must(s,'</body>','<script src="after.js?v=1"></script></body>');open('demo-app/index.html','w').write(s)
 f=open('index.html').read()

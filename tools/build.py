@@ -91,7 +91,7 @@ r("ui.sh={t:'prop',i,d:0,pk:[]}","ui.sh={t:'prop',i,d:SLOTS(0).length?0:1,pk:[]}
 i=s.index("document.addEventListener('change'");j=s.index("/* ---------- Pyramid map",i);s=s[:i]+s[j:]
 cut("addEventListener('hashchange'","\x00") if False else None
 i=s.index("addEventListener('hashchange'");s=s[:i]
-r("<h3>Add to your iPhone</h3><p class=mu>Open this page in Safari, tap Share, then Add to Home Screen.</p>","<h3>Add to your home screen</h3><p class=mu>iPhone: open this page in Safari, tap Share, then Add to Home Screen. Android: open it in Chrome, tap the three dots, then Add to Home screen.</p>")
+r("<h3>Add to your iPhone</h3><p class=mu>Open this page in Safari, tap Share, then Add to Home Screen.</p>","")
 # fairer rules (set-up part 11)
 r("if(c.st=='pending'&&(c.sl||[]).length){","if(c.st=='pending'&&(c.sl||[]).length){")
 r("bt('ctr',c.id,'Other times','sm g')+(inc?bt('dec',c.id,'Decline','sm g'):bt('cxl',c.id,'Cancel','sm g'))","(inc?bt('ctr',c.id,'Suggest other times','sm g')+bt('dec',c.id,'Decline','sm g'):bt('cxl',c.id,'None of these work','sm g'))")
