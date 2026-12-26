@@ -2,7 +2,7 @@
 .jy,.jy *{box-sizing:border-box}.jy{font-family:"Space Grotesk",sans-serif;color:#0E1B36;container-type:inline-size;width:100%;text-align:left}
 .jy h1,.jy h2,.jy h3,.jy p,.jy summary,.jy a{font-family:"Space Grotesk",sans-serif!important;text-transform:none!important;margin:0!important;white-space:normal!important}
 .jy h1,.jy h2{font-weight:700!important;letter-spacing:-.045em!important;line-height:1!important;text-wrap:balance}
-.jy h1{font-size:clamp(42px,9cqw,84px)!important}.jy h2{font-size:clamp(32px,6cqw,54px)!important}
+.jy h1{font-size:clamp(42px,9cqw,84px)!important}.jy h2{font-size:clamp(38px,6cqw,64px)!important}
 .jy p{font-size:18px!important;line-height:1.45!important;letter-spacing:0!important;font-weight:500!important;color:inherit!important}
 .jy a.jy-b{display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border-radius:300px;font-size:18px!important;font-weight:700;letter-spacing:-.02em;text-decoration:none!important;background:#FF8426;color:#0E1B36!important;text-align:center}
 .jy a.jy-w{background:none;color:#fff!important;border:1.5px solid #fff}.jy a.jy-b:focus-visible,.jy summary:focus-visible{outline:3px solid #E8F53F;outline-offset:3px}.jy a.jy-b:hover{filter:brightness(1.06)}
