@@ -104,7 +104,10 @@ r("<h3>Pyramid rules</h3><div class=rl>","<h3>Pyramid rules</h3><div class=acts 
 r("auto:24","auto:48")
 r("inv:invV,","inv:invV,lnk:lnkV,")
 # once the match time has passed: ask for the score, not a booking
-r("s=(c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Book the court on Playtomic.`","s=(c.when&&c.when<now()?`You played ${esc(nm(o))} on ${fmt(c.when)}. Who won?`:c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Book it on Playtomic now, because evenings go about a week ahead.`")
+r("s=(c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Book the court on Playtomic.`","s=(c.when&&c.when<now()?`You played ${esc(nm(o))} on ${fmt(c.when)}. Who won?`:c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Evenings fill up about a week ahead, so it’s worth booking the court soon.`")
+# ---- tone: cheeky about the game, polite to the person ----
+r("Time to get back on court.","Good to have you back.");r("late?'Last chance to respond':'Your move'","late?'Not long left to reply':'Your move'");r("?'Last chance to respond':u.t","?'Not long left to reply':u.t");r("You cannot skip tiers","You can challenge the tier above yours")
+r("(Tier ${tier(a.rank)}) want your Tier ${tier(d.rank)} position. `)+`Pick a time. ${left(c.due)} to respond.`","(Tier ${tier(a.rank)}) have challenged you for your place in Tier ${tier(d.rank)}. `)+`Pick a time that suits you. ${left(c.due)} to reply.`")
 # ---- the times you have been offered, as tiles (drawn by pick.js styles) ----
 r("b=tn?c.sl.map(t=>bt('sel',c.id+'|'+t,fmt(t),'sm g'+(ui.sel&&ui.sel.c==c.id&&ui.sel.t==t?' on':''))).join('')+","b=tn?'<div class=tpo>'+c.sl.map(t=>bt('sel',c.id+'|'+t,`<b>${hhmm(t)}</b><span>${new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</span>`,'g'+(ui.sel&&ui.sel.c==c.id&&ui.sel.t==t?' on':''))).join('')+'</div>'+")
 

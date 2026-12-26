@@ -50,7 +50,7 @@ sf:()=>[['One tap and you’re there',phone(1,R(98,128,124,124,30,'#fff')+C(160,
 top:()=>[['Tap Share at the top',phone(1,drop(I.share)+ring(268,68,44))],['Tap View More, if you see it',phone(1,more()+ring(254,236,56))],['Tap Add to Home Screen',phone(1,list()+ring(160,247,234,44,14))],['Tap Add',phone(1,add(1)+ring(260,92,60,42))],LAST()],
 and:()=>[['Tap the three dots',phone(1,drop(I.vdots)+ring(268,68,42))],['Tap Add to Home screen',phone(1,amenu('Add to Home screen')+ring(196,246,178,38))],['Tap Install',phone(1,adlg()+ring(238,250,64,36))],LAST(1)],
 ia:()=>[['Tap the three dots',phone(1,drop(I.dots)+ring(268,68,44))],['Tap Open in external browser',phone(1,amenu('Open in external browser')+ring(196,246,178,38))]],
-nt:()=>[['Someone wants your place. You’ll know.',phone(1,lock())],['Tap the button below, then Allow',phone(1,dlg()+(andr?ring(160,218,212,40):ring(212,237,100,50)))]],
+nt:()=>[['We’ll tell you when you’re challenged',phone(1,lock())],['Tap the button below, then Allow',phone(1,dlg()+(andr?ring(160,218,212,40):ring(212,237,100,50)))]],
 nbi:()=>[['Open your iPhone’s Settings, then Notifications',phone(1,setg('Settings',row(112,'Notifications')+[0,1,2].map(i=>R(40,172+i*56,240,48,14,'#fff')+R(56,192+i*56,[90,120,70][i],10,5,L)).join(''))+ring(160,136,248,54,18))],['Tap Padel Pyramid',phone(1,setg('Notifications',[0,1,3].map(i=>R(40,112+i*56,240,48,14,'#fff')+R(56,132+i*56,[90,120,0,70][i],10,5,L)).join('')+R(40,224,240,48,14,'#fff')+app(52,232,32)+tx(96,253,'Padel Pyramid',15.5,K,'start',500))+ring(160,248,248,54,18))],['Switch on Allow Notifications',phone(1,setg('Padel Pyramid',row(112,'Allow Notifications','sw',1))+ring(245,136.5,62,40))]],
 nba:()=>[['Press and hold the Pyramid icon',phone(1,homeS(1)+ring(129,241,58,58,17),'#dfe6f3')],['Tap the i, or App info',phone(1,homeS(1)+R(96,150,170,52,16,'#fff')+C(122,176,11,'none',`stroke="${K}" stroke-width="2"`)+tx(122,181.5,'i',15,K,'middle',700)+tx(144,181,'App info',15.5,K,'start',500)+ring(181,176,176,54,18),'#dfe6f3')],['Tap Notifications and switch them on',phone(1,setg('App info',row(112,'Notifications','sw',1))+ring(245,136.5,62,40))]]};
 
@@ -74,13 +74,13 @@ const link=()=>{const u=new URL('./',location.href),p=has('p')&&new URLSearchPar
 const stop=()=>{clearInterval(tm);tm=0},play=()=>{stop();if(!quiet&&S_().length>1)tm=setInterval(()=>{i=(i+1)%S_().length;pic()},3200)},S_=()=>SETS[set]();
 const pic=()=>{const s=S_(),p=el.querySelector('.gt-p');if(!p)return;i=Math.min(i,s.length-1);p.innerHTML=s[i][1];el.querySelector('.gt-c').textContent=s[i][0];el.querySelectorAll('.gt-d i').forEach((d,k)=>d.classList.toggle('on',k<=i))};
 const T=()=>{const w=typeof ui=='object'&&ui.lw&&ui.lw.name?ui.lw.name:'';
-if(mode=='pc')return['Padel Pyramid lives on your phone.',has('p')?'Open your partner’s link on your phone to join them.':'Point your phone’s camera at this.'];
-if(mode=='nt')return['Turn on notifications.','You get 72 hours to answer a challenge. Ignore three in a row and you lose your place.'];
-if(mode=='nb')return['Notifications are off.','You need them on to play. It takes ten seconds.'];
-if(set=='sf')return[w?`${w} wants you as their partner.`:'Open this in Safari.',w?'Open this in Safari to join them.':'It’s the easiest way to get the app on your phone.'];
+if(mode=='pc')return['Padel Pyramid works best on your phone.',has('p')?'Open your partner’s link on your phone to join them.':'Point your phone’s camera at this.'];
+if(mode=='nt')return['Turn on notifications.','So you never miss a challenge. You’ll have 72 hours to reply to each one.'];
+if(mode=='nb')return['Notifications are off.','They’re how we tell you about challenges. Here’s how to switch them back on.'];
+if(set=='sf')return[w?`${w} would like to team up with you.`:'Open this in Safari.',w?'Open this in Safari to join them.':'It’s the easiest way to get the app on your phone.'];
 if(inapp&&set=='ia')return['You’re inside another app.',`Open Padel Pyramid in ${andr?'Chrome':'Safari'} to carry on.`];
 if(done)return['It’s on your phone.','Find the Pyramid icon and open it from there.'];
-return[w?`${w} wants you as their partner.`:'Put it on your home screen.',w?'Put the app on your phone, then say yes.':'It opens like any other app, and we can tell you when you’re challenged.']};
+return[w?`${w} would like to team up with you.`:'Put it on your home screen.',w?'Put the app on your phone, then say yes.':'It opens like any other app, and we can tell you when you’re challenged.']};
 const draw=()=>{if(!el)return;const t=T(),K=(a,x,c='o')=>`<button class="gt-k ${c}" data-g="${a}">${x}</button>`,s=mode=='pc'?[]:S_(),native=mode=='hs'&&andr&&set=='and'&&!done;
 const crome=andr&&mode=='hs'&&!inst&&!done&&(inapp||/SamsungBrowser|Firefox|OPR|EdgA/.test(ua));
 el.innerHTML=(DM?`<div class="gt-m">${[['27','New iPhone'],['26','iOS 26'],['18','Older iPhone'],['and','Android'],['sf','Chrome'],['ia','From Instagram'],['pc','Computer'],['nt','Notifications']].map(([k,l])=>`<button data-g="m-${k}" class="${seen==k?'on':''}">${l}</button>`).join('')}</div>`:'')+
