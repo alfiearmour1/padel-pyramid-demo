@@ -123,7 +123,7 @@ if(DM)return pick(({ios:'27',nt:'nt'})[new URLSearchParams(location.search).get(
 // Safari and the home-screen app do not share anything except cookies, copied once when the app is added. These two carry a partner's invite, and whether you have a partner, across. No names or numbers.
 if(!home){const p=(new URLSearchParams(location.search).get('p')||'').replace(/[^a-z0-9]/gi,'').slice(0,20);if(p)ck('pplk',p,14);let u={};try{u=JSON.parse(LS('ppsu')||'{}')}catch(e){}const w=u.p||(location.search.match(/[?&]w=([01])/)||[])[1];if(w)ck('ppw',w=='1'?'1':'0',14)}
 let nm0='';const _r=render;render=function(){_r();check();const w=ui.lw&&ui.lw.name||'';if(el&&mode=='hs'&&w!=nm0){nm0=w;draw()}
-if(S.solo&&!ui.sh&&!ui.set&&(ui.v=='home'||ui.v=='inv')){const a=document.querySelector('#app');if(!a.querySelector('[data-a=pst]')){const d=document.createElement('p');d.className='lks';d.style.marginTop='14px';d.innerHTML='<button class=lnk data-a=pst>Paste my partner’s link</button>';a.append(d)}}};
+if(S.solo&&!ui.sh&&!ui.set&&(ui.v=='home'||ui.v=='inv')){const a=document.querySelector('#app');if(!a.querySelector('[data-a=pst]')){const d=document.createElement('p');d.className='lks';d.style.marginTop='14px';d.innerHTML='<button class=lnk data-a=pst>Paste my partner’s link</button>';(a.querySelector('.wlp')||a).append(d)}}};
 window.PPGate=()=>{show('hs',kind());late=true;draw()};
 check();
 })();
