@@ -105,6 +105,8 @@ r("auto:24","auto:48")
 r("inv:invV,","inv:invV,lnk:lnkV,")
 # once the match time has passed: ask for the score, not a booking
 r("s=(c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Book the court on Playtomic.`","s=(c.when&&c.when<now()?`You played ${esc(nm(o))} on ${fmt(c.when)}. Who won?`:c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Evenings fill up about a week ahead, so it’s worth booking the court soon.`")
+# ---- booking the court (link.js) ----
+r(":c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Evenings fill up about a week ahead, so it’s worth booking the court soon.`",":c.when?PPLink.s(c,m,o)")
 # ---- tone: cheeky about the game, polite to the person ----
 r("Time to get back on court.","Good to have you back.");r("late?'Last chance to respond':'Your move'","late?'Not long left to reply':'Your move'");r("?'Last chance to respond':u.t","?'Not long left to reply':u.t");r("You cannot skip tiers","You can challenge the tier above yours")
 r("(Tier ${tier(a.rank)}) want your Tier ${tier(d.rank)} position. `)+`Pick a time. ${left(c.due)} to respond.`","(Tier ${tier(a.rank)}) have challenged you for your place in Tier ${tier(d.rank)}. `)+`Pick a time that suits you. ${left(c.due)} to reply.`")
@@ -113,6 +115,8 @@ r("b=tn?c.sl.map(t=>bt('sel',c.id+'|'+t,fmt(t),'sm g'+(ui.sel&&ui.sel.c==c.id&&u
 
 r("b=bk+wl(o,m,c)+bt('res',c.id,'Submit result','s')","b=c.when&&c.when<now()?bt('res',c.id,'Put the score in')+wl(o,m,c):bk+wl(o,m,c)+bt('res',c.id,'Submit result','s')")
 r("+(c.ab?` Accepted by ${esc(c.ab)}.`:'')","+(c.ab&&!(c.when&&c.when<now())?` Accepted by ${esc(c.ab)}.`:'')")
+r(":bk+wl(o,m,c)+bt('res',c.id,'Submit result','s')",":(c.when?PPLink.b(c,m):bk)+wl(o,m,c)+bt('res',c.id,c.when?'Already played?':'Submit result',c.when?'sm g':'s')")
+r("(c.ab&&!(c.when&&c.when<now())?","(c.ab&&!c.when?")
 r("feed:fv,","feed:()=>window.PPFame?PPFame():fv(),");r("feed:'Club',me:","feed:'Fame',me:");r("${k=='feed'&&S.cfg.logo?","${0?");r("feed:'M3 12h4l3-8 4 16 3-8h4'","feed:'M3 7l4.6 4L12 4.5 16.4 11 21 7l-1.6 11H4.6z'");r("ITN={casual:'Casual',regular:'Regular',competitive:'Competitive'}","ITN={casual:'Just started',regular:'Play a bit',competitive:'Play a lot'}");r("'Plays casually',regular:'Plays regularly',competitive:'Plays competitively'","'Just started',regular:'Plays a bit',competitive:'Plays a lot'");r("['login','det','err'","['login','det','lnk','err'")
 i=s.index('<p class=lks>${shOn()');j=s.index('</p>',i)+4;s=s[:i]+"${quick([...(shOn()?[]:[['inv','Invite a friend','shr']]),['cal','Book a court',PT],['book','Rulebook','book']])}"+s[j:]
 i=s.index('SHT=()=>');j=s.index('location.href).href',i)+len('location.href).href');s=s[:i]+'SHT=()=>"I\'m playing in the Padel Pyramid at Just Play Padel. It\'s a free ladder for pairs: beat a pair above you and take their place. No partner? They\'ll help you find one. "+new URL(\'../?s=share\',location.href).href'+s[j:]

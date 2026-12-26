@@ -29,6 +29,7 @@ const pairUp=nm=>{const p=pls[0];if(!p||p.pair_id)return;const f=p.name.split(' 
 const done=c=>{c.status='confirmed';c.updated_at=iso(Date.now());if(c.winner==c.challenger)swap(idx(c.challenger),idx(c.defender),Date.now())};
 let img='',away=null,pvt='1998-03-14';
 const pairs=()=>launched&&!pre?N.map((x,i)=>{const p=pos(i),k=tierOf(p);return{id:id(i),name:x.map(y=>y.split(' ')[0]).join(' & '),p1:sh(x[0]),p2:sh(x[1]),tier:k,slot:p-k*(k-1)/2,active:true,status:'active',img:i==me?img:'',created_at:iso(T0-90*H),refusals:0,founder_tier:null,away_until:i==me?away:null,withdraw:false,tv_ok:false}}):[];
+const bk={},they=c=>{const d=c.challenger==id(me)?c.defender:c.challenger;bk[c.id]={booker:d};later(9,()=>{bk[c.id]={booker:d,url:'https://playtomic.com/demo',booked_at:iso(Date.now()),by_name:N[idx(d)][0].split(' ')[0]}})};
 const RPC={pp_hub:()=>({pairs:launched?21:0,waiting,looking,launched,target:21,next_tier:launched?7:1,opens_by:iso(now+200*H),champ:launched}),pp_wait_count:()=>({pairs:18,solo:2,target:21}),
 pp_tv:()=>Object.fromEntries(N.map((x,i)=>[id(i),x])),pp_requests:()=>reqs,pp_board:()=>board,pp_my_link:()=>pls[0]&&!pls[0].pair_id?'demo12345678':null,pp_link_who:()=>({name:'Jack N.',free:true}),
 pp_contact:b=>{const c=C(b.cid);if(!c)return[];const o=N[idx(c.challenger==id(me)?c.defender:c.challenger)];return[{name:o[0],mobile:'447700900003'}]},
@@ -37,9 +38,10 @@ if(mode=='join'&&!b.p_looking&&!own){let q='';try{q=JSON.parse(localStorage.getI
 pp_link_accept:()=>pairUp('Jack Nelson'),pp_unpair:()=>{own=null;pls=pls.slice(0,1);pls[0].pair_id=null;waiting--},pp_set_looking:b=>{pls[0].looking=b.v},
 pp_teamup:b=>{const z=board.find(x=>x.id==b.target);reqs=reqs.concat({id:'o'+z.id,direction:'out',other_name:z.name,other_id:z.id,level:z.level,side:z.side});setTimeout(()=>pairUp(z.full),5e3)},pp_cancel_request:b=>{reqs=reqs.filter(r=>r.id!=b.rid)},
 pp_request_respond:b=>{const r=reqs.find(x=>x.id==b.rid);if(b.accept)pairUp(board.find(z=>z.id==r.other_id).full);else reqs=reqs.filter(x=>x!=r)},
-pp_challenge:b=>{const d=idx(b.defender_pair),c=row(me,d,{status:'pending',slots:b.p_slots});ch.push(c);later(6,()=>Object.assign(c,{status:'accepted',agreed_at:c.slots[0],accepted_at:iso(Date.now()),updated_at:iso(Date.now()),accept_name:N[d][0].split(' ')[0]}))},
-pp_pick_slot:b=>{Object.assign(C(b.cid),{status:'accepted',agreed_at:b.slot,accepted_at:iso(Date.now()),updated_at:iso(Date.now()),accept_name:N[me][0].split(' ')[0]})},
-pp_counter:b=>{const c=C(b.cid);Object.assign(c,{slots:b.p_slots,turn:c.turn==c.challenger?c.defender:c.challenger,countered:true});later(6,()=>Object.assign(c,{status:'accepted',agreed_at:c.slots[0],accepted_at:iso(Date.now()),accept_name:N[idx(c.turn)][0].split(' ')[0]}))},
+pp_challenge:b=>{const d=idx(b.defender_pair),c=row(me,d,{status:'pending',slots:b.p_slots});ch.push(c);later(6,()=>(they(c),0)||Object.assign(c,{status:'accepted',agreed_at:c.slots[0],accepted_at:iso(Date.now()),updated_at:iso(Date.now()),accept_name:N[d][0].split(' ')[0]}))},
+pp_bookings:()=>Object.entries(bk).map(([cid,x])=>({cid,...x})),pp_booked:b=>{bk[b.cid]={...bk[b.cid],url:b.p_url,booked_at:iso(Date.now()),by_name:N[me][0].split(' ')[0],mine:true}},
+pp_pick_slot:b=>{bk[b.cid]={booker:id(me)};Object.assign(C(b.cid),{status:'accepted',agreed_at:b.slot,accepted_at:iso(Date.now()),updated_at:iso(Date.now()),accept_name:N[me][0].split(' ')[0]})},
+pp_counter:b=>{const c=C(b.cid);Object.assign(c,{slots:b.p_slots,turn:c.turn==c.challenger?c.defender:c.challenger,countered:true});later(6,()=>(they(c),0)||Object.assign(c,{status:'accepted',agreed_at:c.slots[0],accepted_at:iso(Date.now()),accept_name:N[idx(c.turn)][0].split(' ')[0]}))},
 pp_respond:b=>{const c=C(b.cid);c.status=b.accept?'accepted':'declined';c.updated_at=iso(Date.now());if(b.accept)c.accepted_at=iso(Date.now())},pp_cancel:b=>{const c=C(b.cid);c.status='cancelled';c.updated_at=iso(Date.now())},
 pp_submit_score:b=>{const c=C(b.cid);Object.assign(c,{status:'score_entered',score:b.score_text,winner:b.winner_pair,entered_by:id(me),scored_at:iso(Date.now()),updated_at:iso(Date.now()),score_name:N[me][0].split(' ')[0]});later(5,()=>done(c))},
 pp_confirm:b=>{const c=C(b.cid);if(b.ok)done(c);else c.status='disputed'},pp_photo:b=>{img=b.p||''},pp_away:b=>{away=b.v?iso(Date.now()+14*24*H):null},

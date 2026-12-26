@@ -26,6 +26,7 @@ N.bd=bd.map(b=>({id:b.id,n:b.name,lv:b.level==null?null:+b.level,at:ms(b.level_a
 N.rq=rq.map(r=>({id:r.id,dir:r.direction,b:r.other_id||r.id}));N.bx=rq.filter(r=>!N.bd.some(b=>b.id==r.other_id)).map(r=>({id:r.other_id||r.id,n:r.other_name,raw:r.other_id?'':r.other_name,lv:r.level==null?null:+r.level,sd:r.side||'either'}))}
 // a number to message, only once a match is on and only if they agreed to share it
 if(mine)for(const c of N.ch.filter(c=>c.st=='accepted'&&(c.a==mine.id||c.d==mine.id))){const o=B[c.a==mine.id?c.d:c.a],r=await rpc('pp_contact',{cid:c.id}).catch(()=>[])||[];if(r[0]){const k=fn(r[0].name)==fn(o.b)&&fn(o.a)!=fn(o.b)?'b':'a';o.mob={[k]:r[0].mobile};o.pf={a:{},b:{},[k]:{s:1}}}}
+if(mine&&N.ch.some(c=>c.st=='accepted'&&c.when&&(c.a==mine.id||c.d==mine.id))){N.cb={};(await rpc('pp_bookings').catch(()=>[])||[]).forEach(x=>N.cb[x.cid]={who:x.booker,url:x.url,at:x.booked_at,by:x.by_name,me:x.mine})}
 return N}
 const rankAt=(p,t)=>{let r=p.ph[0]?p.ph[0][1]:p.rank;for(const x of p.ph)if(x[0]<=t)r=x[1];return r};
 // club activity, worked out from what has really happened
@@ -40,7 +41,7 @@ N.p.filter(p=>p.st=='active'&&p.ph[0]&&p.ph[0][0]>N.launched+6e4).forEach(p=>f.p
 return f.sort((x,y)=>y.t-x.t).slice(0,60)}
 function diary(N,B,m){const l=[];N.ch.filter(c=>c.a==m.id||c.d==m.id).forEach(c=>{const o=B[c.a==m.id?c.d:c.a];if(c.a==m.id&&c.by1&&!c.ct)l.push({t:c.t,x:`${c.by1} sent a challenge to ${nm(o)}.`});if(c.at&&c.ab)l.push({t:c.at,x:c.when?`Match with ${nm(o)} set for ${fmt(c.when)}.`:`Challenge with ${nm(o)} accepted.`});if(c.r&&c.r.by==m.id)l.push({t:c.r.t,x:`${c.who||'You'} sent the result v ${nm(o)}.`});if(c.st=='done')l.push({t:c.end,x:`Result confirmed v ${nm(o)}: ${c.win==m.id?'you':'they'} won ${c.sc}.`})});return l.sort((x,y)=>y.t-x.t).slice(0,20)}
 // ---------- keep the screen up to date ----------
-const print=N=>JSON.stringify([N.hub,N.p,N.ch,N.og,N.ev,N.bd,N.bx,N.rq,N.solo,N.meP,N.lk]);
+const print=N=>JSON.stringify([N.hub,N.p,N.ch,N.og,N.ev,N.bd,N.bx,N.rq,N.solo,N.meP,N.lk,N.cb]);
 async function pull(quiet){const N=await fetchAll().catch(e=>{if(quiet)return null;throw e});if(!N)return;N.bk=S.bk;N.bkReal=S.bkReal;N.bkAsof=S.bkAsof;const s=print(N),same=s==sig;S=N;sig=s;loadedAt=Date.now();if(quiet&&!same){const y=scrollY;render();scrollTo(0,y)}}
 const calm=()=>!ui.sh&&!busyNow&&!closing&&!MP.fs&&!(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))&&!['login','det','inv','lnk','err','load','agr'].includes(ui.v)&&!mpG;
 setInterval(()=>{if(!document.hidden&&loadedAt&&Date.now()-loadedAt>45e3&&calm())pull(1)},15e3);
@@ -103,7 +104,7 @@ acc:(i,el)=>doit(()=>rpc('pp_respond',{cid:i,accept:true}),'Accepted. Book a cou
 book:()=>{const m=me();PPBook.open(m.id?{name:nm(m),line:m.st=='active'&&m.rank?m.rank==1?'Top of the pyramid. Enjoy it.':`Ranked ${m.rank}${[11,12,13].includes(m.rank%100)?'th':['th','st','nd','rd'][m.rank%10]||'th'}. For now.`:'Not on the pyramid yet. Good things take time.'}:S.solo?{name:S.solo.n,line:'Currently seeking a partner.'}:{})},
 qst:(i,el)=>doit(()=>rpc('pp_question',{cid:i}),'Sent to Just Play Padel',el),
 cxl:(i,el)=>doit(()=>rpc('pp_cancel',{cid:i}),'Cancelled',el),
-slot:(i,el)=>{const[id,ts]=i.split('|');if(S.bkReal&&!free(+ts)){ui.sel=null;toast('That time was just taken. Suggest other times');return render()}doit(()=>rpc('pp_pick_slot',{cid:id,slot:new Date(+ts).toISOString()}),'Time agreed. Book a court',el)},
+slot:(i,el)=>{const[id,ts]=i.split('|');if(S.bkReal&&!free(+ts)){ui.sel=null;toast('That time was just taken. Suggest other times');return render()}doit(()=>rpc('pp_pick_slot',{cid:id,slot:new Date(+ts).toISOString()}),'Time agreed',el)},
 sub:(i,el)=>{const r=scr(ui.sh.sets);if(r.err)return toast(r.err);doit(()=>rpc('pp_submit_score',{cid:i,score_text:r.sc.replace(/–/g,'-').replace(/, /g,' '),winner_pair:r.w}),'Sent for confirmation',el)},
 cf:(i,el)=>doit(()=>rpc('pp_confirm',{cid:i,ok:true}),'Result confirmed',el),dsp:(i,el)=>doit(()=>rpc('pp_confirm',{cid:i,ok:false}),'Referred to admin',el),
 away:(i,el)=>doit(()=>rpc('pp_away',{v:!me().away}),me().away?'Welcome back':'Challenges paused for 14 days',el),wd:(i,el)=>{if(me().wd)return toast('JPP already has your request');ui.sh={t:'sure',h:'Withdraw your pair?',p:'This asks Just Play Padel to take you both off the pyramid. You would start from the bottom if you came back.',a:'wdgo',i:'',b:'Yes, ask to withdraw'};render()},wdgo:(i,el)=>doit(()=>rpc('pp_withdraw'),'Request sent to JPP',el),
