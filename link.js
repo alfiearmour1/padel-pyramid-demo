@@ -15,6 +15,8 @@ b:(c,m)=>{const b=B(c),open=(u,t,g)=>`<a class="bt${g?' '+g:''}" href="${esc(u)}
 if(b.at)return(b.url?open(b.url,b.me?'Open the booking':'Join and pay your share'):'')+(b.me?bt('bkl',c.id,b.url?'Change the link':'Add a link','sm g'):'');
 return b.who&&b.who!=m.id?bt('bkl',c.id,'We’ve booked it','sm g'):open(PT,'Open Playtomic')+bt('bkl',c.id,'Add the booking','y')}};
 const save=(i,el,u)=>doit(()=>rpc('pp_booked',{cid:i,p_url:u||null}),u?'Sent to the other three':'Thanks, we’ve let them know',el,()=>{ui.sh=null});
+// an offered time somebody else has booked since: say so instead of selecting it
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.tpo .gone')){e.stopPropagation();e.preventDefault();toast('Somebody’s booked that one. Pick another, or suggest other times')}},true);
 Object.assign(REAL,{bkl:i=>{ui.sh={t:'bkl',i};render()},
 blp:async(i,el)=>{let u='';try{u=find(await navigator.clipboard.readText())}catch(e){}const x=$('#blu');if(u){x.value=u;return save(i,el,u)}if(x)x.focus();toast('No Playtomic link copied yet. You can paste it in the box')},
 bls:(i,el)=>{const u=find(($('#blu')||{}).value);if(!u)return toast('That doesn’t look like a Playtomic link');save(i,el,u)},bln:(i,el)=>save(i,el,'')});
