@@ -15,7 +15,7 @@ def cut(b,e,n=''):
 # ---- data comes from real.js, not made-up pairs ----
 cut("const NM=","const at=")
 cut("function bkgen(t)","const free=")
-cut("const BD=t=>","const $=s=>document","let S={p:[],ch:[],off:0,me:'',pl:'a',bk:[],cfg:{logo:'../app/jpp-logo-c3.png',auto:24,resp:72,play:14,cool:7,refLimit:3,forfeit:1,inactive:45,dur:90},f:[],n:[],aud:[],bd:[],bx:[],rq:[],og:[],ev:[],lq:[],solo:null,hub:{}};\nconst PT='https://playtomic.com/tenant/24c1162b-732f-423b-a6bb-070763964436?utm_campaign=share&utm_source=app_ios',NOP={id:'',a:'',b:'',rank:0,w:0,l:0,s:0,best:99,j:0,h:[],ph:[],st:'none',away:0,ref:0,pf:{a:{},b:{}},tv:{},lg:[],img:'',mob:{}};\nlet ui={v:'home',sh:null,mode:'map',q:'',at:'ov'};\n")
+cut("const BD=t=>","const $=s=>document","let S={p:[],ch:[],off:0,me:'',pl:'a',bk:[],cfg:{logo:'../app/jpp-logo-c3.png',auto:24,resp:72,play:21,cool:7,refLimit:3,forfeit:1,inactive:45,dur:90},f:[],n:[],aud:[],bd:[],bx:[],rq:[],og:[],ev:[],lq:[],solo:null,hub:{}};\nconst PT='https://playtomic.com/tenant/24c1162b-732f-423b-a6bb-070763964436?utm_campaign=share&utm_source=app_ios',NOP={id:'',a:'',b:'',rank:0,w:0,l:0,s:0,best:99,j:0,h:[],ph:[],st:'none',away:0,ref:0,pf:{a:{},b:{}},tv:{},lg:[],img:'',mob:{}};\nlet ui={v:'home',sh:null,mode:'map',q:'',at:'ov'};\n")
 r("me=()=>P(S.me)","me=()=>P(S.me)||NOP")
 cut("const save=()=>{","function toast(m)","const save=()=>{},feed=()=>{},aud=()=>{};\n")
 cut("function notify(","function pick(f)","const notify=()=>{},tell=()=>{};\n")
@@ -104,7 +104,10 @@ r("<h3>Pyramid rules</h3><div class=rl>","<h3>Pyramid rules</h3><div class=acts 
 r("auto:24","auto:48")
 r("inv:invV,","inv:invV,lnk:lnkV,")
 # once the match time has passed: ask for the score, not a booking
-r("s=(c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Book the court on Playtomic.`","s=(c.when&&c.when<now()?`You played ${esc(nm(o))} on ${fmt(c.when)}. Who won?`:c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Book the court on Playtomic.`")
+r("s=(c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Book the court on Playtomic.`","s=(c.when&&c.when<now()?`You played ${esc(nm(o))} on ${fmt(c.when)}. Who won?`:c.when?`Agreed: ${fmt(c.when)} v ${esc(nm(o))}. Book it on Playtomic now, because evenings go about a week ahead.`")
+# ---- the times you have been offered, as tiles (drawn by pick.js styles) ----
+r("b=tn?c.sl.map(t=>bt('sel',c.id+'|'+t,fmt(t),'sm g'+(ui.sel&&ui.sel.c==c.id&&ui.sel.t==t?' on':''))).join('')+","b=tn?'<div class=tpo>'+c.sl.map(t=>bt('sel',c.id+'|'+t,`<b>${hhmm(t)}</b><span>${new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</span>`,'g'+(ui.sel&&ui.sel.c==c.id&&ui.sel.t==t?' on':''))).join('')+'</div>'+")
+
 r("b=bk+wl(o,m,c)+bt('res',c.id,'Submit result','s')","b=c.when&&c.when<now()?bt('res',c.id,'Put the score in')+wl(o,m,c):bk+wl(o,m,c)+bt('res',c.id,'Submit result','s')")
 r("+(c.ab?` Accepted by ${esc(c.ab)}.`:'')","+(c.ab&&!(c.when&&c.when<now())?` Accepted by ${esc(c.ab)}.`:'')")
 r("feed:fv,","feed:()=>window.PPFame?PPFame():fv(),");r("feed:'Club',me:","feed:'Fame',me:");r("${k=='feed'&&S.cfg.logo?","${0?");r("feed:'M3 12h4l3-8 4 16 3-8h4'","feed:'M3 7l4.6 4L12 4.5 16.4 11 21 7l-1.6 11H4.6z'");r("ITN={casual:'Casual',regular:'Regular',competitive:'Competitive'}","ITN={casual:'Just started',regular:'Play a bit',competitive:'Play a lot'}");r("'Plays casually',regular:'Plays regularly',competitive:'Plays competitively'","'Just started',regular:'Plays a bit',competitive:'Plays a lot'");r("['login','det','err'","['login','det','lnk','err'")

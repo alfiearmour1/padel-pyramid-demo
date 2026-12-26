@@ -30,7 +30,7 @@
 <details><summary>What does it cost?</summary><p>Joining is free. You just pay for your court, the same as any other game. <a href="/book">See prices and book</a>.</p></details>
 <details><summary>Do I need to be good?</summary><p>No, it’s open to any level. When places are drawn, pairs who are newer to padel start in the bottom half.</p></details>
 <details><summary>I haven’t got a partner. Can I still join?</summary><p>Yes. Join on your own, then ask someone on the partner board to team up.</p></details>
-<details><summary>How often do I have to play?</summary><p>As often as you like. When a pair challenges you, you’ve got 72 hours to reply and 14 days to play. Ignore three in a row and you lose your place.</p></details>
+<details><summary>How often do I have to play?</summary><p>As often as you like. When a pair challenges you, you’ve got 72 hours to reply and 21 days to play. Ignore three in a row and you lose your place.</p></details>
 <details><summary>Who can enter?</summary><p>Anyone aged 18 or over. Matches are played at Just Play Padel, in Wennington.</p></details>
 </div></div>
 <div class="jy-e"><h2>Somebody has to be at the top.</h2><div class="jy-c"><a class="jy-b" href="https://padelpyramid.co.uk/?s=web">Join the Pyramid</a><a class="jy-b jy-w" href="/book">Book a court</a></div></div>
