@@ -25,3 +25,6 @@ live(){play(...pick([...busy,...last]),Date.now(),1.1)}}})();
 PP.api=async p=>{const f=(p.match(/rpc\/(\w+)/)||[])[1];if(f)return f=='pp_hub'?DD.hub:f=='pp_tv'?DD.names:f=='pp_wait_count'?{pairs:23,solo:2,target:21}:null;return JSON.parse(JSON.stringify(DD.get(p.split('/v1/')[1].split('?')[0])))};
 let dn=0;const dstep=async()=>{if(document.hidden)return;if(++dn>60)return location.reload();DD.live();await pull(1)};setTimeout(dstep,12e3);setInterval(dstep,3e4);
 if(location.hash!='#display')history.replaceState(null,'','#display');
+
+// ?before shows the TV as it is before launch, with made-up pairs joining
+if(/[?&]before\b/.test(location.search)){const N='Aisha Khan,Nathan Bell|James Holt,Will Rigby|Hannah Price,Ollie Barnes|Rob Airey,Gareth Lambert|Emma Lawson,Liv Brown|Callum Rawcliffe,Fraser Grant|Joe Taylor,Jack Nelson|Sophie Ellis,Rachel Metcalfe|Pete Nuttall,Nick Simpson|Chloe Dean,Sam Robinson|Matt Hughes,Joe Parker|Zoe Gill,Mark Edmondson|Luke Birkett,Alex Wilson|Kay Jackson,Jo Moss|Sarah Kent,Tim Ford|Dan Wood,Ben Carter|Jess Thornton,Amy Clarke'.split('|').map(x=>x.split(',')),t=Date.now(),A=[50,2900,2700,1900,1500,1450,1300,900,610,400,190,45];let n=11;window.TVPRE=N.slice(0,11).map((x,i)=>({id:'q'+i,n:x,at:t-(A[i+1]||30)*6e4}));setInterval(()=>{if(n<N.length)TVPRE=[...TVPRE,{id:'q'+n,n:N[n++],at:Date.now()}]},75e3)}
