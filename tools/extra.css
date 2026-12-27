@@ -35,3 +35,6 @@ body.wel{background:#1B57B6;color:#fff}body.wel #app{max-width:480px;padding:0 2
 .wlk{background:#1B57B6;color:#fff;margin:0 -16px 8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 24px}.wlk .sth{margin:0 0 14px!important}.wlk .lnk{color:#fff;min-height:44px}.wlk .mu{color:#fffffff0;font-size:17px;margin:0}
 @media(min-width:561px){.wlk{border-radius:0 0 8px 8px}}@media(prefers-reduced-motion:reduce){.wly .go{animation:none;background:#FF8426}.wly i{animation:none!important}}
 .wlk~.acts .bt{width:100%;min-height:58px;font-size:18px;border-radius:8px}.wlk~label.fl input,.wlk~input,.wlk~label select{border-radius:8px;min-height:54px}
+
+/* very long names wrap instead of pushing the screen sideways */
+#app,.sh,dialog{overflow-wrap:anywhere}#app .hs>*,#app .pl>*,#app .hf-g,#app .hf-b,#app .hf-me,#app .card>*,#app .cr>*,#app .pho>*{min-width:0}

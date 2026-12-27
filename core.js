@@ -201,7 +201,7 @@ $('#nv').innerHTML=Object.keys(lb).map(k=>`<button data-a=nav data-i=${k} class=
 const sh=$('#sh');document.documentElement.classList.toggle('lock',!!ui.sh||!!(MP.fs&&ui.v=='pyr'));sh.className=ui.sh?'on':'';sh.innerHTML=ui.sh?`<div><span class=gz></span><span class=grab></span><button class=xb data-a=x aria-label="Close"><svg viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round><path d="M6 6l12 12M18 6L6 18"/></svg></button>${sheet()}</div>`:'';
 const cv=$('#cv');if(cv){const e=cv.querySelector('.me');cv.scrollLeft=e?e.offsetLeft-cv.clientWidth/2+27:(cv.scrollWidth-cv.clientWidth)/2}}
 function go(c,st){return c&&c.st==st}
-document.addEventListener('click',e=>{if(e.target.id=='sh'){return closeSheet()}const el=e.target.closest('[data-a]');if(!el)return;if(REAL[el.dataset.a]){if(!el.disabled)REAL[el.dataset.a](el.dataset.i,el);return}const a=el.dataset.a,i=el.dataset.i,m=me(),c=S.ch.find(x=>x.id==i);
+document.addEventListener('click',e=>{if(e.target.id=='sh'){return closeSheet()}const el=e.target.closest('[data-a]');if(!el)return;if(!ui.sh&&el.closest('#sh'))return;if(REAL[el.dataset.a]){if(!el.disabled)REAL[el.dataset.a](el.dataset.i,el);return}const a=el.dataset.a,i=el.dataset.i,m=me(),c=S.ch.find(x=>x.id==i);
 if(a=='fg'){ui.fg=i;render();return}if(a=='fs'){ui.fs=i;render();return}
 if(a=='cl'){ui.cl=i;ui.lqd=0;render();return}
 if(a=='ogs'){ui.sh={t:'og',d:SLOTS(0).length?0:1,ts:0,lf:'any',cb:0,n:''};render();return}
