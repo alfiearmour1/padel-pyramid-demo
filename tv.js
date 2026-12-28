@@ -72,4 +72,6 @@ let wl=null;const awake=()=>{if(navigator.wakeLock&&!wl&&!document.hidden)naviga
 // hide the mouse on the TV once it has been still for 3 seconds. Any movement, or leaving this screen, brings it back
 let mt=0;const still=()=>{document.body.classList.remove('tv-in');clearTimeout(mt);if(ui.v=='display')mt=setTimeout(()=>{if(ui.v=='display'&&$('#tvpn'))document.body.classList.add('tv-in')},3e3)};addEventListener('mousemove',still,{passive:true});
 let was='';const _r=render;render=function(){const o=ui.v=='display'?where():{};_r();if(ui.v=='display'&&loadedAt){fresh();slide(o)}if(ui.v!=was){was=ui.v;still()}if(ui.v=='display'&&loadedAt){spot(1);if(KEY){names();awake()}else{const i=$('#tvpw');if(i)i.focus({preventScroll:true})};if(!live().length)count()}else if(wl)wl.release()};setInterval(()=>{if(ui.v=='display'&&loadedAt){if(!live().length)count();names()}},3e4);
+// if the data beat this file here, the plain layout is already up: draw it again properly, once everything has loaded
+const go=()=>{if(ui.v=='display'&&loadedAt)render()};document.readyState=='loading'?addEventListener('DOMContentLoaded',go):go();
 })();
