@@ -20,6 +20,6 @@ f=must(f,"localStorage.ppsu=JSON.stringify({n,m,","sessionStorage.ppdemo=localSt
 open('demo-front/index.html','w').write(f)
 a=open('admin/index.html').read()
 a=re.sub(r'<title>.*?</title>','<title>Admin demo · Padel Pyramid</title>'+no,a,count=1)
-a=re.sub(r'(<script src="\.\./config\.js[^>]*></script>)',lambda m:m[1]+"<script>window.DEMO_MODE='admin'</script><script src=\"../demo-app/engine.js?v=4\"></script><script src=\"../demo-app/admin.js?v=2\"></script>",a);assert 'admin.js' in a
+a=re.sub(r'(<script src="\.\./config\.js[^>]*></script>)',lambda m:m[1]+"<script>window.DEMO_MODE='admin'</script><script src=\"../demo-app/engine.js?v=4\"></script><script src=\"../demo-app/admin.js?v=3\"></script>",a);assert 'admin.js' in a
 a=a.replace('../play/?shuffle','../demo-app/?shuffle');open('demo-admin/index.html','w').write(a)
 s=open('demo-admin/index.html').read();s=re.sub(r'href="\.\./"','href="../demo-front/"',s);open('demo-admin/index.html','w').write(s)

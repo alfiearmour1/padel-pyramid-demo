@@ -37,7 +37,7 @@ r("They have 72 hours to reply.","They will see it when they log in.")
 r("${bt('rsim',r.id,'Demo: they accept','sm g')}","")
 r("${esc(FN(B(r.b).n))}</b><p>Request sent.","${esc(B(r.b).raw||FN(B(r.b).n))}</b><p>Request sent.")
 r("<span class=tg2>${b.ag}${b.g=='F'||b.g=='M'?'/'+b.g:''}</span>","${b.ag||b.g?`<span class=tg2>${b.ag||''}${b.g=='F'||b.g=='M'?(b.ag?'/':'')+b.g:''}</span>`:''}")
-r("'<p class=mu>Nobody matches those filters yet.</p>'","`<p class=mu>${S.bd.length?'Nobody matches those filters yet.':'Nobody else is on the board yet. Invite a friend and they can team up with you.'}</p>`")
+r("'<p class=mu>Nobody matches those filters yet.</p>'","`<p class=mu>${S.bd.length?'Nobody matches those filters yet.':'Nobody else is looking yet. Turn on notifications and we’ll tell you when somebody joins who could suit you, or invite a friend.'}</p>`")
 # ---- crown wording: top by luck of the draw until a match is won there ----
 r("c.push(['Reigning champions.'","c.push(!S.hub.champ?['Holding the crown, '+f+'.','Win one match and you are the first ever champions.']:['Reigning champions.'")
 r("${m.rank==1?'<span class=tc style=\"background:#fff\">Champions</span>':''}","${m.rank==1?`<span class=tc style=\"background:#fff\">${S.hub.champ?'Champions':'Crown'}</span>`:''}")
