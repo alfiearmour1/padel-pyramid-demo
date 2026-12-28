@@ -27,7 +27,7 @@ const quick3=()=>{const D=we().map(x=>({...x,sat:new Date(x.t).getDay()==6})),ou
 const nudge=()=>{if(!S.bkReal)return null;const q=quick3();if(q.length<2)return null;
 // how open is the first Saturday we offer? Only say it if it is true
 const sat=q.find(t=>new Date(t).getDay()==6),all=sat?[...Array(14).keys()].map(i=>at(sat,0,9)+i*18e5):[],open=all.length&&all.filter(two).length/all.length;
-const ev=[...Array(7).keys()].filter(d=>{const t=at(now(),d,12);return wk(t)&&slots(d).some(t=>hr(t)>=18&&hr(t)<20)}).length;
+const ev=[...Array(7).keys()].filter(d=>{const t=at(now(),d,12);return wk(t)&&inP(slots(d),2).length}).length;
 return{q,h:open>=.6?'Saturday’s wide open.':'There’s room at the weekend.',p:ev==0?'Weekday evenings are full for the next week.':ev<3?`Only ${ev} weekday evening${ev==1?'':'s'} left in the next week.`:''}};
 const quick=(pk,act)=>{const n=nudge();return n?`<div class=tpq><b>${n.h}</b>${n.p?`<p>${n.p}</p>`:''}<div>${n.q.map(t=>`<button data-a=${act} data-i=${t} class="${pk.includes(t)?'on':''}" aria-pressed=${pk.includes(t)} aria-label="${fmt(t)}"><b>${hhmm(t)}</b><span>${dn(t,{weekday:'short',day:'numeric',month:'short'})}</span></button>`).join('')}</div></div><p class="mu tpk-o">Or pick your own.</p>`:''};
 // weekday courts that finish by 3pm are half price. Change it here if the prices change
