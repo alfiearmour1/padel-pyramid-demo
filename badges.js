@@ -50,7 +50,7 @@ const h=ids.length>1?(ids.length==2?'Two':'Three')+' new badges.':d[1]+'.';
 o.innerHTML=`${conf(big?60:34)}<div class=mid><div class="sq n${ids.length}">${ids.map(k=>face(k)).join('')}</div><h1>${big?esc(window.tvFull?tvFull(p):nm(p)):h}</h1><p>${ids.length>1?ids.map(k=>def(k)[1]).join(', '):big?d[1]+'. '+d[2]+'.':d[2]+'.'}</p></div>${big?'':`<div class=ft><button class=bgok>Nice</button><button class=bgsr>Share it</button></div>`}`;
 document.body.append(o);const end=()=>{o.remove();up=null;document.body.style.overflow='';if(big)next()};
 if(big)setTimeout(end,9e3);else{document.body.style.overflow='hidden';o.querySelector('.bgok').onclick=end;o.querySelector('.bgsr').onclick=()=>share(p,ids[0]);o.addEventListener('keydown',e=>{if(e.key=='Escape')end()});o.tabIndex=-1;o.style.outline='none';o.focus({preventScroll:true})}}
-const next=()=>{const x=q.shift();if(x&&ui.v=='display')moment(x[0],x[1],1)};
+const next=()=>{if(up)return;if(window.TVBusy&&TVBusy()&&ui.v=='display')return setTimeout(next,400);const x=q.shift();if(x&&ui.v=='display')moment(x[0],x[1],1)};
 async function share(p,id){const d=def(id),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');await Promise.all(['700 80px','500 40px'].map(f=>document.fonts.load(f+' "Space Grotesk"'))).catch(()=>{});
 const F=(w,s)=>x.font=`${w} ${s}px "Space Grotesk",sans-serif`,mid=(t,y,w,s,max=940)=>{F(w,s);while(x.measureText(t).width>max&&s>28)F(w,s-=2);x.fillText(t,540,y)};x.fillStyle='#1B57B6';x.fillRect(0,0,1080,1920);x.textAlign='center';
 x.fillStyle=d[4]=='o'?'#FF8426':d[4]=='y'?'#E8F53F':'#fff';x.beginPath();x.roundRect(320,430,440,440,96);x.fill();
