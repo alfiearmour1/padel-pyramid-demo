@@ -1,9 +1,9 @@
-"""Builds core.js (the real app's screens) from the demo, app/index.html.
+"""Builds core.js (the real app's screens) from the demo, tools/source.html.
 The demo stays the design source: change it there, run this, and the real app follows.
 Every replacement must match exactly, so a demo change that breaks one stops the build."""
 import re,sys,os
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-a=open(R+'/app/index.html').read()
+a=open(R+'/tools/source.html').read()
 s=a[a.index("const H=36e5,D=864e5"):a.index("</script><script>if('serviceWorker'")]
 def r(o,n,c=1):
     global s
@@ -127,7 +127,9 @@ r("ui.sel&&ui.sel.c==c.id&&ui.sel.t==t?' on':''","ui.sel&&ui.sel.c==c.id&&ui.sel
 r("(ui.sel&&ui.sel.c==c.id&&c.sl.includes(ui.sel.t)?bt('slot',c.id+'|'+ui.sel.t,'Accept '+fmt(ui.sel.t)):'')","PPAsk.pick(c)")
 r("ui.sel=ui.sel&&ui.sel.c==id&&ui.sel.t==+ts?null:{c:id,t:+ts}","ui.sel=PPAsk.tap(id,+ts)")
 r("Pick a time that suits you. ","${PPAsk.on()?'Tap any that suit you.':'Pick a time that suits you.'} ")
-s="// Built by tools/build.py from the demo (app/index.html). Do not edit by hand.\n"+s
+# a finished match shows the tiers as they were when it was played, not where the pairs are now
+r("T${tier(a.rank)}</span> v","T${tier(c.end?rankAt(a,c.end-1e3):a.rank)}</span> v");r("T${tier(d.rank)}</span></b><p>${s}","T${tier(c.end?rankAt(d,c.end-1e3):d.rank)}</span></b><p>${s}")
+s="// Built by tools/build.py from the demo (tools/source.html). Do not edit by hand.\n"+s
 open(R+'/core.js','w').write(s);print('core.js',len(s))
 css=re.search(r'<style[^>]*>(.*?)</style>',a,re.S).group(1);css=re.sub(r"@font-face\{.*?\}",'',css,flags=re.S).strip()
 u=open(R+'/ui.css').read();f=u[:u.index(':root{')];x=open(R+'/tools/extra.css').read()
