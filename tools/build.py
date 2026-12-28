@@ -127,6 +127,11 @@ r("ui.sel&&ui.sel.c==c.id&&ui.sel.t==t?' on':''","ui.sel&&ui.sel.c==c.id&&ui.sel
 r("(ui.sel&&ui.sel.c==c.id&&c.sl.includes(ui.sel.t)?bt('slot',c.id+'|'+ui.sel.t,'Accept '+fmt(ui.sel.t)):'')","PPAsk.pick(c)")
 r("ui.sel=ui.sel&&ui.sel.c==id&&ui.sel.t==+ts?null:{c:id,t:+ts}","ui.sel=PPAsk.tap(id,+ts)")
 r("Pick a time that suits you. ","${PPAsk.on()?'Tap any that suit you.':'Pick a time that suits you.'} ")
+# both courts went before anyone booked: either pair can suggest new times (link.js)
+r("`${esc(nm(o))} suggested other times. `","`${esc(nm(o))} ${c.mv?'suggested new times, because both courts went':'suggested other times'}. `")
+r(":bt('cxl',c.id,'None of these work','sm g'))",":(c.mv?bt('ctr',c.id,'Suggest other times','sm g'):'')+bt('cxl',c.id,'None of these work','sm g'))")
+# the champions' square on the map wears the crown
+r("<b class=mr>${p.rank}</b><span class=mn>","<b class=mr>${p.rank==1&&S.hub.champ&&!p.fake?'<svg viewBox=\"0 0 24 24\" width=\"1.35em\" height=\"1.35em\" role=img aria-label=\"Champions\" style=\"display:block\"><path fill=currentColor d=\"M3 7l4.6 4L12 4.5 16.4 11 21 7l-1.6 11H4.6z\"/></svg>':p.rank}</b><span class=mn>")
 # a finished match shows the tiers as they were when it was played, not where the pairs are now
 r("T${tier(a.rank)}</span> v","T${tier(c.end?rankAt(a,c.end-1e3):a.rank)}</span> v");r("T${tier(d.rank)}</span></b><p>${s}","T${tier(c.end?rankAt(d,c.end-1e3):d.rank)}</span></b><p>${s}")
 s="// Built by tools/build.py from the demo (tools/source.html). Do not edit by hand.\n"+s
