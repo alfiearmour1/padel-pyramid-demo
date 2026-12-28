@@ -20,6 +20,7 @@ const dn=N.ch.filter(c=>c.st=='done').sort((x,y)=>y.end-x.end);
 N.p.forEach(p=>{p.h=dn.filter(c=>c.a==p.id||c.d==p.id).map(c=>({o:c.a==p.id?c.d:c.a,w:c.win==p.id,sc:c.sc,d:c.end}));p.w=p.h.filter(x=>x.w).length;p.l=p.h.length-p.w;for(const x of p.h){if(!x.w)break;p.s=(p.s||0)+1}p.best=Math.min(99,...p.ph.map(x=>x[1]),p.rank||99)});
 N.f=story(N,B,dn);if(mine)mine.lg=diary(N,B,mine);
 N.og=og.map(g=>({id:g.id,by:g.pair_id,when:ms(g.at),note:g.note,in:(g.joined||[]).filter(i=>B[i]),lf:g.want,cb:g.booked?1:0})).filter(g=>B[g.by]);N.ev=ev.map(x=>({id:x.id,d:ms(x.at),ti:x.title,x:x.details}));
+N.ask=undefined;if(M&&M.pair_id)N.ask=await rpc('pp_asks').then(a=>a||null).catch(()=>undefined);   // undefined: set-up part 26 has not been run, so everything works the old way
 if(M&&!M.pair_id){const[rq,bd]=(await Promise.all([rpc('pp_requests'),rpc('pp_board')])).map(x=>x||[]);N.lk=await rpc('pp_my_link').catch(()=>S.lk||'');
 N.solo={n:M.name,lv:M.level==null?null:+M.level,sd:M.side,it:M.intent,on:M.looking,av:(M.availability||[]).map(x=>AVI[x])};
 N.bd=bd.map(b=>({id:b.id,n:b.name,lv:b.level==null?null:+b.level,at:ms(b.level_at)||Date.now(),ag:b.age,g:b.gender,sd:b.side||'either',av:(b.availability||[]).map(x=>AVI[x]).filter(Boolean),it:b.intent||'casual'}));
@@ -41,7 +42,7 @@ N.p.filter(p=>p.st=='active'&&p.ph[0]&&p.ph[0][0]>N.launched+6e4).forEach(p=>f.p
 return f.sort((x,y)=>y.t-x.t).slice(0,60)}
 function diary(N,B,m){const l=[];N.ch.filter(c=>c.a==m.id||c.d==m.id).forEach(c=>{const o=B[c.a==m.id?c.d:c.a];if(c.a==m.id&&c.by1&&!c.ct)l.push({t:c.t,x:`${c.by1} sent a challenge to ${nm(o)}.`});if(c.at&&c.ab)l.push({t:c.at,x:c.when?`Match with ${nm(o)} set for ${fmt(c.when)}.`:`Challenge with ${nm(o)} accepted.`});if(c.r&&c.r.by==m.id)l.push({t:c.r.t,x:`${c.who||'You'} sent the result v ${nm(o)}.`});if(c.st=='done')l.push({t:c.end,x:`Result confirmed v ${nm(o)}: ${c.win==m.id?'you':'they'} won ${c.sc}.`})});return l.sort((x,y)=>y.t-x.t).slice(0,20)}
 // ---------- keep the screen up to date ----------
-const print=N=>JSON.stringify([N.hub,N.p,N.ch,N.og,N.ev,N.bd,N.bx,N.rq,N.solo,N.meP,N.lk,N.cb]);
+const print=N=>JSON.stringify([N.hub,N.p,N.ch,N.og,N.ev,N.bd,N.bx,N.rq,N.solo,N.meP,N.lk,N.cb,N.ask]);
 async function pull(quiet){const N=await fetchAll().catch(e=>{if(quiet)return null;throw e});if(!N)return;N.bk=S.bk;N.bkReal=S.bkReal;N.bkAsof=S.bkAsof;const s=print(N),same=s==sig;S=N;sig=s;loadedAt=Date.now();if(quiet&&!same){const y=scrollY;render();scrollTo(0,y)}}
 const calm=()=>!ui.sh&&!busyNow&&!closing&&!MP.fs&&!(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))&&!['login','det','inv','lnk','err','load','agr'].includes(ui.v)&&!mpG;
 setInterval(()=>{if(!document.hidden&&loadedAt&&Date.now()-loadedAt>45e3&&calm())pull(1)},15e3);

@@ -122,6 +122,11 @@ i=s.index('<p class=lks>${shOn()');j=s.index('</p>',i)+4;s=s[:i]+"${quick([...(s
 i=s.index('SHT=()=>');j=s.index('location.href).href',i)+len('location.href).href');s=s[:i]+'SHT=()=>"I\'m playing in the Padel Pyramid at Just Play Padel. It\'s a free ladder for pairs: beat a pair above you and take their place. No partner? They\'ll help you find one. "+new URL(\'../?s=share\',location.href).href'+s[j:]
 s=s.replace('Swipe for more',"'+(matchMedia('(hover:hover) and (pointer:fine)').matches?'Drag':'Swipe')+' for more")
 
+# picking from their times: tap as many as suit you, then check with your partner (ask.js)
+r("ui.sel&&ui.sel.c==c.id&&ui.sel.t==t?' on':''","ui.sel&&ui.sel.c==c.id&&ui.sel.t.includes(t)?' on':''")
+r("(ui.sel&&ui.sel.c==c.id&&c.sl.includes(ui.sel.t)?bt('slot',c.id+'|'+ui.sel.t,'Accept '+fmt(ui.sel.t)):'')","PPAsk.pick(c)")
+r("ui.sel=ui.sel&&ui.sel.c==id&&ui.sel.t==+ts?null:{c:id,t:+ts}","ui.sel=PPAsk.tap(id,+ts)")
+r("Pick a time that suits you. ","${PPAsk.on()?'Tap any that suit you.':'Pick a time that suits you.'} ")
 s="// Built by tools/build.py from the demo (app/index.html). Do not edit by hand.\n"+s
 open(R+'/core.js','w').write(s);print('core.js',len(s))
 css=re.search(r'<style[^>]*>(.*?)</style>',a,re.S).group(1);css=re.sub(r"@font-face\{.*?\}",'',css,flags=re.S).strip()
